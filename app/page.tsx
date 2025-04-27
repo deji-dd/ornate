@@ -135,6 +135,34 @@ const reviews = [
   },
 ];
 
+const steps = [
+  {
+    title: "Submit a Service Request",
+    description:
+      "Start by filling out a quick form with your name, contact details, and the services you're interested in.",
+  },
+  {
+    title: "We Review & Respond",
+    description:
+      "Our team will review your request and get back to you to confirm if we're the right fit to support your needs.",
+  },
+  {
+    title: "Fill Out the Intake Form",
+    description:
+      "Once we agree to move forward, you'll complete an intake form that includes important details like insurance information.",
+  },
+  {
+    title: "Book Your Session",
+    description:
+      "After everything’s confirmed, you’ll receive access to book your session—online or in-person—at a time that works for you.",
+  },
+  {
+    title: "Connect with Our Team",
+    description:
+      "Meet with our warm, experienced professionals and get started on a supportive care journey.",
+  },
+];
+
 export default function Home() {
   return (
     <div>
@@ -424,6 +452,45 @@ export default function Home() {
           <CarouselPrevious variant={"black"} />
           <CarouselNext variant={"black"} />
         </Carousel>
+      </section>
+      <section className="flex flex-col p-16 gap-12 bg-white">
+        <h1 className="font-sans font-bold text-4xl text-center">
+          Get started in 4 easy steps
+        </h1>
+        <div className="flex">
+          <div
+            className="bg-center bg-cover bg-no-repeat w-xl p-12 flex flex-col justify-between rounded-xl"
+            style={{ backgroundImage: "url('/home-bg-4.png')" }}
+          >
+            <Button className="w-fit" variant={"black"}>
+              How It Works
+            </Button>
+            <h1 className="font-sans font-medium text-5xl">
+              Flexible Booking, Your Way
+            </h1>
+          </div>
+          <div className="grid w-2xl grid-cols-1 gap-16 -ms-7">
+            {steps.map(({ title, description }, index) => {
+              return (
+                <div key={index} className="flex gap-9">
+                  <Button variant={"black"} className="rounded-full size-14">
+                    {index + 1}
+                  </Button>
+                  <div className="flex flex-col gap-1">
+                    <h2 className="font-sans font-normal text-2xl">{title}</h2>
+                    <p className="font-inter font-normal text-base">
+                      {description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <p className="text-center max-w-2xl self-center font-sans text-lg">
+          We respect your time and your journey. Our process is smooth, secure,
+          and focused on making sure you feel confident every step of the way.
+        </p>
       </section>
     </div>
   );
