@@ -1,103 +1,301 @@
+import SectionTitle from "@/components/section-title";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
+
+const missions = [
+  {
+    title: "Simplifying Access to Services",
+    description:
+      "We aim to remove the confusion around mental health services by providing clear guidance every step of the way. Our goal is to make the process easy to understand and stress-free for families, individuals, and providers.",
+  },
+  {
+    title: "Supporting Every Individual with Dignity",
+    description:
+      "We believe every person deserves to be heard, respected, and supported with care that fits their unique needs. Our team is committed to offering personalized attention in every session.",
+  },
+  {
+    title: "Collaborating with Care",
+    description:
+      "We work closely with caregivers, clinics, and agencies to ensure consistent, high-quality support. Through collaboration, we help create better outcomes for those we serve.",
+  },
+];
+
+const solutions = [
+  {
+    title: "Autism Spectrum Evaluations",
+    description:
+      "We conduct thorough evaluations to determine if a child is on the autism spectrum and identify their needs.",
+  },
+  {
+    title: "Behavioral Health Support",
+    description:
+      "We offer practical strategies to support children with behavioral, sensory, and anxiety-related challenges.",
+  },
+  {
+    title: "Therapy & Counseling",
+    description:
+      "We provide therapy for children with  neurodevelopmental issues to support emotional regulation, communication, and social skills.",
+  },
+  {
+    title: "Parent/Caregiver Coaching",
+    description:
+      "One-on-one or group sessions that equip caregivers with tools to support their child’s growth and mental health.",
+  },
+  {
+    title: "Crisis Intervention",
+    description:
+      "Same-day or next-day virtual sessions for families facing urgent mental health or support concerns.",
+  },
+  {
+    title: "Telehealth Sessions",
+    description:
+      "Access expert care from the comfort of your home with secure, child-friendly virtual sessions.",
+  },
+];
+
+const solutions2 = [
+  {
+    title: "Title",
+    description: "Description",
+    icon: "",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      <section className="flex bg-[#FCECFC] flex-col font-sans justify-center px-16 items-center pb-14">
+        <div className="flex justify-center items-center gap-26">
+          <div className="flex flex-col gap-7">
+            <h1 className="font-extrabold text-7xl">
+              Helping You Access the Care You Deserve
+            </h1>
+            <p className="font-normal font-lato text-2xl">
+              We help your loved one get the support they need by providing
+              expert evaluations and guidance. Our experts help your loved ones
+              get the care they need without stress or confusion.
+            </p>
+            <div className="flex gap-7">
+              <Button variant={"default"} className="uppercase font-semibold">
+                get started
+              </Button>
+              <Button
+                variant={"outline"}
+                className="uppercase font-semibold text-[#4B546D]"
+              >
+                learn how it works
+              </Button>
+            </div>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          <Image
+            src="/hero-img.svg"
+            alt="Hero Image"
+            width={539}
+            height={596}
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+        <div className="self-start flex flex-col w-full">
+          <div className="flex gap-3 items-center">
+            <Image alt="Star" src={"/star.svg"} width={40} height={40} />
+            <h1 className="capitalize font-abril font-normal text-3xl text-[#222222]">
+              our core services
+            </h1>
+          </div>
+          <div className="flex gap-3 ps-10">
+            <Image alt="Arrow" src={"/arrow.svg"} width={57.95} height={37} />
+            <div className="mt-9 flex justify-between flex-grow">
+              <div className="capitalize self-end bg-[#D2EAF4] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4">
+                Comprehensive Multidisciplinary Evaluations (CMDE)
+              </div>
+              <div className="capitalize self-end bg-[#EFC48F] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4 px-12">
+                Diagnostic Assessment
+              </div>
+              <div className="capitalize self-end bg-[#EECFCD] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4">
+                Mental Health Professional Services
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="flex pb-14 pt-28 px-16 gap-36">
+        <div className="flex flex-col mt-9 gap-24">
+          <SectionTitle
+            section="about us"
+            title="Transforming Lives Through Care"
+          />
+          <div className="border border-[#E2E2E2] flex gap-7 rounded-2xl w-xl">
+            <Image
+              alt="Placeholder"
+              src="/home-about-placeholder.svg"
+              width={232}
+              height={285}
+            />
+            <div className="p-5 flex flex-col gap-5">
+              <h1 className="capitalize font-sans font-medium text-xl text-[#222222]">
+                Welcome Message from Our Founder
+              </h1>
+              <p className="font-inter font-normal text-sm text-[#909090]">
+                Vulputate bibendum erat morbi interdum diam sit. Eu sit dolor
+                vel sodales sed nibh ut. Ac fringilla fames eget a aliquet.
+                Gravida placerat viverra purus sed ac ultricies sem nulla.
+              </p>
+              <div className="">
+                <p className="capitalize">Hedwig Cho</p>
+                <p className="capitalize text-[#E139D6]">CEO, Ornate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-9">
+          <div className="bg-[#F8D3F6] capitalize p-4 w-md rounded-xl">
+            Our Mission
+          </div>
+          <div className="grid grid-cols-1 gap-12 ps-12">
+            {missions.map(({ title, description }, index) => (
+              <div key={index} className="flex flex-col">
+                <div className="flex gap-3">
+                  <Image
+                    alt="Star"
+                    src="/home-about-star.svg"
+                    width={20}
+                    height={20}
+                  />
+                  <p className="capitalize font-sans font-medium text-2xl">
+                    {title}
+                  </p>
+                </div>
+                <p className="font-inter font-normal text-lg text-wrap text-[#222222]/80">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        style={{ backgroundImage: "url('/home-services-bg.png')" }}
+        className="w-full p-16 bg-cover bg-no-repeat bg-center flex gap-24"
+      >
+        <div className="flex flex-col gap-64">
+          <Button variant={"black"} className="w-fit">
+            # Services
+          </Button>
+          <div className="flex flex-col gap-5">
+            <h1 className="font-sans text-6xl font-medium">What we do</h1>
+            <p className="font-inter font-normal text-xl">
+              At Ornate, we bridge the gap between families, individuals, and
+              the services they need most. We specialize in:
+            </p>
+          </div>
+        </div>
+        <div>
+          <div
+            className="bg-cover bg-no-repeat bg-center flex flex-col justify-end p-5 w-[650px] h-[418px] rounded-xl"
+            style={{ backgroundImage: "url('/home-services-bg-2.jpg')" }}
+          >
+            <div className="bg-white w-full flex flex-col rounded-md p-5 gap-3">
+              <h1 className="capitalize font-sans font-bold text-xl">
+                Comprehensive Multidisciplinary Evaluations (CMDE)
+              </h1>
+              <p className="text-black/80 font-inter font-normal text-sm">
+                These in-depth assessments help determine eligibility for
+                waivered services, offering clarity and direction for your next
+                steps.
+              </p>
+              <Button className="w-fit" variant={"ghost"}>
+                Get Started
+                <Image
+                  src={"/arrow-right.svg"}
+                  alt="Arrow Right"
+                  width={40}
+                  height={1}
+                />
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-col py-4 divide-y divide-black font-sans font-bold">
+            <div className="flex justify-between py-4">
+              <p className="capitalize">Diagnostic Assessment</p>
+              <Image
+                src={"/arrow-black-right.svg"}
+                alt="Arrow Right"
+                width={48}
+                height={1}
+              />
+            </div>
+            <div className="flex justify-between py-4">
+              <p className="capitalize">Mental Health Professional Services</p>
+              <Image
+                src={"/arrow-black-right.svg"}
+                alt="Arrow Right"
+                width={48}
+                height={1}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="px-16 py-24 flex flex-col gap-16">
+        <div className="flex justify-between items-center">
+          <SectionTitle
+            section="our services"
+            title="Some Of Our Holistic Care Solutions"
+          />
+          <Button variant={"secondary"}>Book an Appointment</Button>
+        </div>
+        <div className="grid grid-cols-3 gap-12">
+          {solutions.map(({ title, description }, index) => (
+            <div
+              key={index}
+              className="bg-[#F8F8F8] flex flex-col rounded-md p-10 hover:bg-[#F8D3F6] hover:border hover:border-[#F2B7EE] cursor-pointer gap-7"
+            >
+              <Image src={"/pink-star.svg"} alt="Star" width={40} height={40} />
+              <div className="flex flex-col gap-3">
+                <h1 className="capitalize font-sans font-bold text-xl">
+                  {title}
+                </h1>
+                <p className="text-black/80 font-inter font-normal text-sm">
+                  {description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="flex px-16 gap-7">
+        <div
+          className="w-xl h-[620px] bg-center bg-cover bg-[#000000] p-5 flex flex-col justify-between"
+          style={{ backgroundImage: "url('/home-bg-3.jpg')" }}
         >
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            alt="Play Button"
+            src={"/play-button.svg"}
+            width={64}
+            height={64}
+            className="self-end"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <div className="flex gap-5">
+            <Button variant={"white"}>Book Now</Button>
+            <Button variant={"white-outline"}>Check Availability</Button>
+          </div>
+        </div>
+        <div className="flex flex-col gap-16 w-2xl p-9">
+          <h1 className="font-sans font-medium text-4xl">
+            Whether you're a caregiver, individual, or clinic, we’re here to
+            guide you every step of the way.
+          </h1>
+          <Button variant={"black"} className="capitalize w-fit">
+            Get Started{" "}
+            <Image
+              src={"/arrow-right.svg"}
+              alt="Arrow Right"
+              width={40}
+              height={1}
+            />
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

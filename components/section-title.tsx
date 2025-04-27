@@ -1,0 +1,22 @@
+import Image from "next/image";
+
+export default function SectionTitle({
+  section,
+  title,
+}: {
+  section: string;
+  title: string;
+}) {
+  return (
+    <div className="flex flex-col w-xl gap-7 font-sans">
+      <div className="flex gap-3">
+        <Image alt="Star" src={"/home-about-star.svg"} width={20} height={20} />
+        <p className="uppercase font-normal text-base tracking-wide text-[#232323]">
+          {section}
+        </p>
+      </div>
+
+      <h2 className="text-5xl font-bold capitalize">{title}</h2>
+    </div>
+  );
+}
