@@ -5,6 +5,7 @@ import {
   Lato,
   Abril_Fatface,
   Inter,
+  Manrope,
 } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
@@ -37,6 +38,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Ornate",
   description: "Ornate is a mental health professional services platform.",
@@ -50,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fascinateInline.variable} ${dmSans.variable} ${lato.variable} ${abrilFatface.variable} ${inter.variable} antialiased`}
+      className={`${fascinateInline.variable} ${dmSans.variable} ${lato.variable} ${abrilFatface.variable} ${inter.variable} ${manrope.variable} antialiased`}
     >
       <body className="max-w-[1440px] flex flex-col justify-center items-center mx-auto">
         <Header />

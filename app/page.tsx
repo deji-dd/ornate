@@ -1,6 +1,16 @@
+"use client";
+
 import SectionTitle from "@/components/section-title";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import Image from "next/image";
+import Autoplay from "embla-carousel-autoplay";
 
 const missions = [
   {
@@ -71,6 +81,57 @@ const solutions2 = [
     description:
       "We foster a supportive community where you can connect and share.",
     icon: "/people-icon.svg",
+  },
+];
+
+const reviews = [
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
+  },
+  {
+    review:
+      "Id nisl lacus penatibus bibendum vitae lectus et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim et a. Lorem nulla nulla nulla faucibus amet feugiat ultricies. Posuere arcu enim.",
+    name: "Queen  D.",
+    profile: "/profile-placeholder.svg",
   },
 ];
 
@@ -324,6 +385,45 @@ export default function Home() {
             })}
           </div>
         </div>
+      </section>
+      <section className="flex flex-col p-16 gap-12 bg-[#F8F8F8]">
+        <SectionTitle section="reviews" title="What Our Clients Say" />
+        <Carousel
+          plugins={[
+            Autoplay({
+              delay: 2000,
+            }),
+          ]}
+          opts={{
+            align: "center",
+            loop: true,
+          }}
+          className="w-full max-w-7xl self-center"
+        >
+          <CarouselContent>
+            {reviews.map(({ review, profile, name }, index) => (
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
+                <div className="rounded-xl flex flex-col bg-white">
+                  <div className="p-10 flex flex-col gap-5">
+                    <Image
+                      alt="Quotes"
+                      src={"/quotes.svg"}
+                      width={37.5}
+                      height={37.5}
+                    />
+                    <p className="font-manrope font-normal text-sm">{review}</p>
+                  </div>
+                  <div className="w-full bg-[#F8D3F6] px-10 py-3 flex gap-3 items-center rounded-b-xl">
+                    <Image alt="Profile" src={profile} width={40} height={40} />
+                    <p className="font-inter font-medium text-xl">{name}</p>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious variant={"black"} />
+          <CarouselNext variant={"black"} />
+        </Carousel>
       </section>
     </div>
   );
