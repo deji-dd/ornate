@@ -295,8 +295,8 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-16 w-3xl p-9">
           <h1 className="font-sans font-medium text-4xl">
-            Whether you're a caregiver, individual, or clinic, we’re here to
-            guide you every step of the way.
+            Whether {"you're"} a caregiver, individual, or clinic, {"we're"}{" "}
+            here to guide you every step of the way.
           </h1>
           <Button variant={"black"} className="capitalize w-fit">
             Get Started{" "}
