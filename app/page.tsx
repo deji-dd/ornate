@@ -11,6 +11,12 @@ import {
 } from "@/components/ui/carousel";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const missions = [
   {
@@ -491,6 +497,45 @@ export default function Home() {
           We respect your time and your journey. Our process is smooth, secure,
           and focused on making sure you feel confident every step of the way.
         </p>
+      </section>
+      <section className="p-16 flex flex-col gap-24">
+        <div className="flex gap-12">
+          <Image src={"/faq-bg.svg"} alt="FAQ" width={576} height={584} />
+          <div className="flex flex-col gap-9">
+            <SectionTitle section="FAQS" title="Your Questions Answered" />
+            <Accordion type="single" collapsible className="max-w-xl gap-3">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>
+                  How can I schedule an appointment?
+                </AccordionTrigger>
+                <AccordionContent>
+                  First, fill out our service request form. After we review it
+                  and confirm we’re a good fit, we’ll guide you to complete an
+                  intake form and book a session that works for you.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>Do you accept insurance?</AccordionTrigger>
+                <AccordionContent>xxx.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>
+                  What types of payment do you accept?
+                </AccordionTrigger>
+                <AccordionContent>x</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4">
+                <AccordionTrigger>
+                  Are your services confidential?
+                </AccordionTrigger>
+                <AccordionContent>x</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+        <div className="p-3 rounded-xl bg-[#F8D3F6] font-inter font-semibold text-lg max-w-xl self-center">
+          Insurance we accept- MA, Ucare, BCBS, Health partners.
+        </div>
       </section>
     </div>
   );
