@@ -9,6 +9,12 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 const fascinateInline = Fascinate_Inline({
   variable: "--font-fascinate-inline",
@@ -58,7 +64,7 @@ export default function RootLayout({
       lang="en"
       className={`${fascinateInline.variable} ${dmSans.variable} ${lato.variable} ${abrilFatface.variable} ${inter.variable} ${manrope.variable} antialiased`}
     >
-      <body className="max-w-[1440px] flex flex-col justify-center items-center mx-auto">
+      <body className="w-full flex flex-col justify-center items-center mx-auto">
         <Header />
         {children}
       </body>

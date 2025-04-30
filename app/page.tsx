@@ -171,75 +171,96 @@ const steps = [
 
 export default function Home() {
   return (
-    <div>
-      <section className="flex bg-[#FCECFC] flex-col font-sans justify-center px-16 items-center pb-14">
-        <div className="flex justify-center items-center gap-26">
-          <div className="flex flex-col gap-7">
-            <h1 className="font-extrabold text-7xl">
+    <div className="w-full">
+      <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
+        {/* Hero row: text + image */}
+        <div className="flex container flex-col-reverse lg:flex-row items-center gap-8 lg:gap-24 w-full max-w-7xl">
+          {/* Text block */}
+          <div className="flex flex-col gap-6 text-center lg:text-left lg:flex-1">
+            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-7xl">
               Helping You Access the Care You Deserve
             </h1>
-            <p className="font-normal font-lato text-2xl">
+            <p className="font-normal font-lato text-lg sm:text-xl lg:text-2xl">
               We help your loved one get the support they need by providing
               expert evaluations and guidance. Our experts help your loved ones
               get the care they need without stress or confusion.
             </p>
-            <div className="flex gap-7">
-              <Button variant={"default"} className="uppercase font-semibold">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-7 justify-center items-center lg:justify-start">
+              <Button
+                variant="default"
+                className="uppercase font-semibold w-fit"
+              >
                 get started
               </Button>
               <Button
-                variant={"outline"}
-                className="uppercase font-semibold text-[#4B546D]"
+                variant="outline"
+                className="uppercase font-semibold text-[#4B546D] w-fit"
               >
                 learn how it works
               </Button>
             </div>
           </div>
 
-          <Image
-            src="/hero-img.svg"
-            alt="Hero Image"
-            width={539}
-            height={596}
-          />
-        </div>
-        <div className="self-start flex flex-col w-full">
-          <div className="flex gap-3 items-center">
-            <Image alt="Star" src={"/star.svg"} width={40} height={40} />
-            <h1 className="capitalize font-abril font-normal text-3xl text-[#222222]">
-              our core services
-            </h1>
+          {/* Hero image */}
+          <div className="w-full lg:w-auto flex justify-center lg:flex-1">
+            <Image
+              src="/hero-img.svg"
+              alt="Hero Image"
+              width={539}
+              height={596}
+              className="w-full max-w-sm sm:max-w-md lg:max-w-none"
+            />
           </div>
-          <div className="flex gap-3 ps-10">
-            <Image alt="Arrow" src={"/arrow.svg"} width={57.95} height={37} />
-            <div className="mt-9 flex justify-between flex-grow">
-              <div className="capitalize self-end bg-[#D2EAF4] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4">
-                Comprehensive Multidisciplinary Evaluations (CMDE)
+        </div>
+
+        {/* Core services */}
+        <div className="mt-12 w-full max-w-7xl">
+          {/* Heading */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 mb-4">
+            <Image alt="Star" src="/star.svg" width={40} height={40} />
+            <h2 className="capitalize font-abril text-2xl sm:text-3xl text-[#222222]">
+              our core services
+            </h2>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 sm:ps-10">
+            <Image
+              alt="Arrow"
+              src="/arrow.svg"
+              width={58}
+              height={37}
+              className="self-start hidden sm:block"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-grow">
+              <div className="text-center capitalize self-end bg-[#D2EAF4] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000] p-4">
+                Comprehensive Multidisciplinary Evaluations
               </div>
-              <div className="capitalize self-end bg-[#EFC48F] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4 px-12">
+              <div className="text-center capitalize self-end bg-[#EFC48F] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000] p-4 px-6">
                 Diagnostic Assessment
               </div>
-              <div className="capitalize self-end bg-[#EECFCD] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000000] p-4">
+              <div className="text-center capitalize self-end bg-[#EECFCD] rounded-xl [box-shadow:8px_8px_0px_0px_rgba(51,51,51,1)] border border-[#000] p-4">
                 Mental Health Professional Services
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="flex pb-14 pt-28 px-16 gap-36">
-        <div className="flex flex-col mt-9 gap-24">
+
+      <section className="sm:flex-row flex flex-col pb-14 pt-28 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
+        <div className="flex flex-col container mt-9 gap-24">
           <SectionTitle
             section="about us"
             title="Transforming Lives Through Care"
           />
-          <div className="border border-[#E2E2E2] flex gap-7 rounded-2xl w-xl">
+          <div className="border border-[#E2E2E2] flex-col flex sm:flex-row gap-7 rounded-2xl sm:w-xl">
             <Image
               alt="Placeholder"
               src="/home-about-placeholder.svg"
               width={232}
               height={285}
+              className="self-center"
             />
-            <div className="p-5 flex flex-col gap-5">
+            <div className="p-5 flex flex-col gap-5 text-center sm:text-left">
               <h1 className="capitalize font-sans font-medium text-xl text-[#222222]">
                 Welcome Message from Our Founder
               </h1>
@@ -256,12 +277,12 @@ export default function Home() {
           </div>
         </div>
         <div className="flex flex-col gap-9">
-          <div className="bg-[#F8D3F6] capitalize p-4 w-md rounded-xl">
+          <div className="bg-[#F8D3F6] capitalize p-4 sm:w-md rounded-xl">
             Our Mission
           </div>
-          <div className="grid grid-cols-1 gap-12 ps-12">
+          <div className="grid grid-cols-1 gap-12 sm:ps-12">
             {missions.map(({ title, description }, index) => (
-              <div key={index} className="flex flex-col">
+              <div key={index} className="flex flex-col gap-3 sm:gap-0">
                 <div className="flex gap-3">
                   <Image
                     alt="Star"
@@ -273,7 +294,7 @@ export default function Home() {
                     {title}
                   </p>
                 </div>
-                <p className="font-inter font-normal text-lg text-wrap text-[#222222]/80">
+                <p className="font-inter font-normal text-lg ps-8 sm:ps-0 text-wrap text-[#222222]/80">
                   {description}
                 </p>
               </div>
@@ -281,6 +302,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/*
       <section
         style={{ backgroundImage: "url('/home-services-bg.png')" }}
         className="w-full p-16 bg-cover bg-no-repeat bg-center flex gap-24"
@@ -516,19 +539,30 @@ export default function Home() {
               </AccordionItem>
               <AccordionItem value="item-2">
                 <AccordionTrigger>Do you accept insurance?</AccordionTrigger>
-                <AccordionContent>xxx.</AccordionContent>
+                <AccordionContent>
+                  Yes, we accept insurance but it depends on the service you are
+                  looking for. We’ll collect your insurance information in the
+                  intake form and verify it before your session.
+                </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
                 <AccordionTrigger>
                   What types of payment do you accept?
                 </AccordionTrigger>
-                <AccordionContent>x</AccordionContent>
+                <AccordionContent>
+                  We accept most major credit/debit cards and insurance
+                  payments. Details will be shared after your service request is
+                  approved.
+                </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-4">
                 <AccordionTrigger>
                   Are your services confidential?
                 </AccordionTrigger>
-                <AccordionContent>x</AccordionContent>
+                <AccordionContent>
+                  Yes, all sessions and personal information are kept completely
+                  private and secure in line with HIPAA regulations.
+                </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
@@ -537,6 +571,23 @@ export default function Home() {
           Insurance we accept- MA, Ucare, BCBS, Health partners.
         </div>
       </section>
+      <section className="p-16">
+        <div
+          className="bg-cover bg-center bg-no-repeat w-full h-[926px] gap-5 rounded-xl flex flex-col p-16"
+          style={{ backgroundImage: "url('/home-bg-5.png')" }}
+        >
+          <div className="flex flex-col gap-5 text-center">
+            <h1 className="text-5xl font-medium font-sans">
+              Ready To Take The First Step Toward Better Care?
+            </h1>
+            <p className="text-lg text-center font-inter">
+              Start by filling out our request form with your name, contact
+              details, and the services you're interested in.
+            </p>
+          </div>
+          <div className="bg-white p-5 gird grid-cols-2"></div>
+        </div>
+      </section> */}
     </div>
   );
 }
