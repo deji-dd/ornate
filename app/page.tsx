@@ -245,7 +245,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="sm:flex-row flex flex-col pb-14 pt-28 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
         <div className="flex flex-col container mt-9 gap-24">
           <SectionTitle
@@ -302,13 +301,11 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/*
       <section
         style={{ backgroundImage: "url('/home-services-bg.png')" }}
-        className="w-full p-16 bg-cover bg-no-repeat bg-center flex gap-24"
+        className="w-full px-4 sm:px-8 lg:px-16 sm:gap-36 pt-4 sm:pt-16 bg-cover bg-no-repeat bg-center flex flex-col sm:flex-row gap-24"
       >
-        <div className="flex flex-col gap-64">
+        <div className="flex flex-col sm:gap-64 gap-24">
           <Button variant={"black"} className="w-fit">
             # Services
           </Button>
@@ -322,10 +319,10 @@ export default function Home() {
         </div>
         <div>
           <div
-            className="bg-cover bg-no-repeat bg-center flex flex-col justify-end p-5 w-[650px] h-[418px] rounded-xl"
+            className="bg-cover bg-no-repeat bg-center flex flex-col justify-end p-5  sm:w-[650px] sm:h-[418px] rounded-xl"
             style={{ backgroundImage: "url('/home-services-bg-2.jpg')" }}
           >
-            <div className="bg-white w-full flex flex-col rounded-md p-5 gap-3">
+            <div className="bg-white/70 w-full flex flex-col rounded-md p-5 gap-3 items-center sm:items-start text-center sm:text-left">
               <h1 className="capitalize font-sans font-bold text-xl">
                 Comprehensive Multidisciplinary Evaluations (CMDE)
               </h1>
@@ -334,7 +331,7 @@ export default function Home() {
                 waivered services, offering clarity and direction for your next
                 steps.
               </p>
-              <Button className="w-fit" variant={"ghost"}>
+              <Button className="w-fit" variant={"default"}>
                 Get Started
                 <Image
                   src={"/arrow-right.svg"}
@@ -367,8 +364,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="px-16 py-24 flex flex-col gap-16">
-        <div className="flex justify-between items-center">
+      <section className="px-4 sm:px-8 lg:px-16 py-24 flex flex-col gap-16">
+        <div className="flex flex-col sm:flex-row gap-9 justify-between items-center">
           <SectionTitle
             section="our services"
             title="Some Of Our Holistic Care Solutions"
@@ -394,6 +391,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      // not responsive yet
       <section className="flex p-16 gap-3">
         <div
           className="w-xl h-[620px] bg-center bg-cover bg-[#000000] p-5 flex flex-col justify-between"
@@ -587,7 +585,7 @@ export default function Home() {
           </div>
           <div className="bg-white p-5 gird grid-cols-2"></div>
         </div>
-      </section> */}
+      </section>
     </div>
   );
 }
