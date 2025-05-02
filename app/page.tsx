@@ -21,6 +21,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const missions = [
   {
@@ -173,7 +175,16 @@ const steps = [
   },
 ];
 
+const routes = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "About Us", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
+
 export default function Home() {
+  const pathname = usePathname();
+
   return (
     <div className="w-full">
       <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
@@ -686,7 +697,7 @@ export default function Home() {
         </div>
         <Image src="/home-bg-6.svg" alt="Image" width={595} height={274} />
       </section>
-      <section className="p-28">
+      <section className="p-28 py-10">
         <div className="rounded-xl bg-[#E139D6] flex py-10 px-16">
           <div className="text-white max-w-3xl flex flex-col gap-5">
             <h1 className="font-sans font-medium text-5xl">
@@ -711,6 +722,72 @@ export default function Home() {
           />
         </div>
       </section>
+      <footer className="p-16 py-9 text-white">
+        <div className="bg-[#222222] grid p-9 gap-12 rounded-xl shadow-2xl">
+          <div className="flex justify-between items-center">
+            <div className="flex gap-3 items-center">
+              <Image
+                src="/logo.svg"
+                alt="Logo"
+                width={58.3}
+                height={48.81}
+                className="w-10 sm:w-[58.3px] h-auto" // Responsive logo
+              />
+              <h1 className="font-fascinate text-white text-sm sm:text-base">
+                OHMS
+              </h1>
+            </div>
+            <nav className="hidden md:flex gap-3 lg:gap-5 items-center">
+              {routes.map(({ name, path }) => (
+                <Link
+                  className="font-medium text-white text-base"
+                  key={path}
+                  href={path}
+                >
+                  {name}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex gap-5">
+              <Link href={"#"}>
+                <Image
+                  alt="Facebook"
+                  src="/facebook.svg"
+                  width={24}
+                  height={24}
+                />
+              </Link>
+              <Link href={"#"}>
+                <Image
+                  alt="Instagram"
+                  src="/instagram.svg"
+                  width={24}
+                  height={24}
+                />
+              </Link>
+              <Link href={"#"}>
+                <Image
+                  alt="Twitter"
+                  src="/twitter.svg"
+                  width={24}
+                  height={24}
+                />
+              </Link>
+            </div>
+          </div>
+          <div className="flex gap-28 mx-auto items-center justify-center">
+            <p className="font-inter text-white/70 text-base">
+              Copyright © Ornate Health 2025
+            </p>
+            <Button
+              className="w-fit text-white hover:text-black"
+              variant={"white-outline"}
+            >
+              Back to Top
+            </Button>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
