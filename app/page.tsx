@@ -664,6 +664,28 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="mx-auto grid grid-cols-2 gap-10 p-16">
+        <div className="flex flex-col gap-5">
+          <h1 className="font-sans font-medium text-5xl">
+            Let’s Make the First Move Together
+          </h1>
+          <p className="font-inter font-normal text-lg">
+            Whether you're a caregiver, clinic, or provider, we're ready when
+            you are. Book a session, ask a question, or just reach out. We're
+            here to support you every step of the way.
+          </p>
+          <Button className="w-fit mt-10" variant={"default"}>
+            Get Started
+            <Image
+              src={"/arrow-right.svg"}
+              alt="Arrow Right"
+              width={40}
+              height={1}
+            />
+          </Button>
+        </div>
+        <Image src="/home-bg-6.svg" alt="Image" width={595} height={274} />
+      </section>
     </div>
   );
 }
