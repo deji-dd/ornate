@@ -584,7 +584,7 @@ export default function Home() {
             </h1>
             <p className="text-lg text-center font-inter">
               Start by filling out our request form with your name, contact
-              details, and the services you're interested in.
+              details, and the services you’re interested in.
             </p>
           </div>
           <div className="px-24 pt-5">
@@ -670,8 +670,8 @@ export default function Home() {
             Let’s Make the First Move Together
           </h1>
           <p className="font-inter font-normal text-lg">
-            Whether you're a caregiver, clinic, or provider, we're ready when
-            you are. Book a session, ask a question, or just reach out. We're
+            Whether you’re a caregiver, clinic, or provider, we’re ready when
+            you are. Book a session, ask a question, or just reach out. We’re
             here to support you every step of the way.
           </p>
           <Button className="w-fit mt-10" variant={"default"}>
@@ -693,9 +693,9 @@ export default function Home() {
               Want to work with us?
             </h1>
             <p className="font-inter font-normal text-lg">
-              We're always open to passionate professionals who care about
+              We’re always open to passionate professionals who care about
               mental health and supporting children with neurodevelopmental
-              disorders. Send your resume to email@ornate.com — we'd love to
+              disorders. Send your resume to email@ornate.com — we’d love to
               hear from you.
             </p>
             <Button className="w-fit mt-5 text-[#E139D6]" variant={"white"}>
