@@ -686,6 +686,31 @@ export default function Home() {
         </div>
         <Image src="/home-bg-6.svg" alt="Image" width={595} height={274} />
       </section>
+      <section className="p-28">
+        <div className="rounded-xl bg-[#E139D6] flex py-10 px-16">
+          <div className="text-white max-w-3xl flex flex-col gap-5">
+            <h1 className="font-sans font-medium text-5xl">
+              Want to work with us?
+            </h1>
+            <p className="font-inter font-normal text-lg">
+              We're always open to passionate professionals who care about
+              mental health and supporting children with neurodevelopmental
+              disorders. Send your resume to email@ornate.com — we'd love to
+              hear from you.
+            </p>
+            <Button className="w-fit mt-5 text-[#E139D6]" variant={"white"}>
+              Shoot us an email
+            </Button>
+          </div>
+          <Image
+            src={"/suitcase.svg"}
+            alt="Suitcase"
+            width={200}
+            height={161}
+            className="mx-auto"
+          />
+        </div>
+      </section>
     </div>
   );
 }
