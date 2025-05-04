@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -66,6 +68,7 @@ export default function Footer() {
           <Button
             className="w-fit text-white hover:text-black"
             variant={"white-outline"}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             Back to Top
           </Button>

@@ -17,11 +17,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Textarea } from "@/components/ui/textarea";
+
 import OurServices from "@/components/our-services";
+import Guide from "@/components/guide";
+import Ready from "@/components/ready";
+import Cta from "@/components/cta";
 
 const missions = [
   {
@@ -38,27 +38,6 @@ const missions = [
     title: "Collaborating with Care",
     description:
       "We work closely with caregivers, clinics, and agencies to ensure consistent, high-quality support. Through collaboration, we help create better outcomes for those we serve.",
-  },
-];
-
-const solutions = [
-  {
-    title: "Confidentiality",
-    description:
-      "Your privacy is sacred; we maintain the highest level of confidentiality.",
-    icon: "/lock-icon.svg",
-  },
-  {
-    title: "Accessibility",
-    description:
-      "Accessible mental health support to all background and areas.",
-    icon: "/heart-icon.svg",
-  },
-  {
-    title: "Community",
-    description:
-      "We foster a supportive community where you can connect and share.",
-    icon: "/people-icon.svg",
   },
 ];
 
@@ -338,57 +317,10 @@ export default function Home() {
       </section>
 
       <OurServices />
+      <Guide />
 
       {/* not responsive yet */}
-      <section className="flex p-16 gap-3">
-        <div
-          className="w-xl h-[620px] bg-center bg-cover bg-[#000000] p-5 flex flex-col justify-between"
-          style={{ backgroundImage: "url('/home-bg-3.jpg')" }}
-        >
-          <Image
-            alt="Play Button"
-            src={"/play-button.svg"}
-            width={64}
-            height={64}
-            className="self-end"
-          />
-          <div className="flex gap-5">
-            <Button variant={"white"}>Book Now</Button>
-            <Button variant={"white-outline"}>Check Availability</Button>
-          </div>
-        </div>
-        <div className="flex flex-col gap-16 w-3xl p-9">
-          <h1 className="font-sans font-medium text-4xl">
-            Whether {"you're"} a caregiver, individual, or clinic, {"we're"}{" "}
-            here to guide you every step of the way.
-          </h1>
-          <Button variant={"black"} className="capitalize w-fit">
-            Get Started{" "}
-            <Image
-              src={"/arrow-right.svg"}
-              alt="Arrow Right"
-              width={40}
-              height={1}
-            />
-          </Button>
-          <div className="grid grid-cols-3 gap-3">
-            {solutions.map(({ title, description, icon }, index) => {
-              return (
-                <div
-                  key={index}
-                  className="bg-[#FCE8FA] flex flex-col border border-[#FDC9FD] gap-5 p-5 rounded-xl"
-                >
-                  <Image alt={title} src={icon} width={40} height={40} />
-                  <h2 className="font-inter font-bold text-base">{title}</h2>
-                  <p className="font-inter font-normal text-base">
-                    {description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+
       <section className="flex flex-col p-16 gap-12 bg-[#F8F8F8]">
         <SectionTitle section="reviews" title="What Our Clients Say" />
         <Carousel
@@ -517,144 +449,8 @@ export default function Home() {
           Insurance we accept- MA, Ucare, BCBS, Health partners.
         </div>
       </section>
-      <section className="p-16">
-        <div
-          className="bg-cover bg-center bg-no-repeat w-full h-[926px] gap-5 rounded-xl flex flex-col p-16"
-          style={{ backgroundImage: "url('/home-bg-5.png')" }}
-        >
-          <div className="flex flex-col gap-5 text-center">
-            <h1 className="text-5xl font-medium font-sans">
-              Ready To Take The First Step Toward Better Care?
-            </h1>
-            <p className="text-lg text-center font-inter">
-              Start by filling out our request form with your name, contact
-              details, and the services you’re interested in.
-            </p>
-          </div>
-          <div className="px-24 pt-5">
-            <div className="bg-white grid gap-5 mx-auto p-7 rounded-xl">
-              <div className="gap-8 grid grid-cols-2">
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="fullName">Full Name</Label>
-                  <Input
-                    type="text"
-                    id="fullName"
-                    placeholder="Enter your full name..."
-                  />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email address..."
-                  />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="tel">Phone Number</Label>
-                  <Input
-                    type="tel"
-                    id="tel"
-                    placeholder="Enter your phone number..."
-                  />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="requestFor">Who is this request for?</Label>
-                  <Input
-                    type="text"
-                    id="requestFor"
-                    placeholder="e.g “my son”, “my client”, “myself"
-                  />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="service">Select service interested in</Label>
-                  <RadioGroup id="service" defaultValue="comfortable">
-                    {[
-                      "Comprehensive Multidisciplinary Evaluations (CMDE)",
-                      "Qualified Service Provider (QSP) Support",
-                      "Diagnostic Assessment",
-                      "Mental Health Professional Services",
-                      "Consulting",
-                    ].map((service, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center border border-[#E2E8F0] p-3 space-x-2"
-                      >
-                        <RadioGroupItem value={service} id={`r${index + 1}`} />
-                        <Label
-                          className="cursor-pointer w-full"
-                          htmlFor={`r${index + 1}`}
-                        >
-                          {service}
-                        </Label>
-                      </div>
-                    ))}
-                  </RadioGroup>
-                </div>
-                <div className="flex flex-col w-full max-w-sm items-start gap-1.5">
-                  <Label htmlFor="additionalDetails">
-                    Additional Details (optional)
-                  </Label>
-                  <Textarea
-                    placeholder="Tell us a little more about what you need or any concerns"
-                    id="additionalDetails"
-                  />
-                </div>
-              </div>
-              <Button className="w-fit self-center mx-auto" variant={"default"}>
-                Get Started
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="mx-auto grid grid-cols-2 gap-10 p-16">
-        <div className="flex flex-col gap-5">
-          <h1 className="font-sans font-medium text-5xl">
-            Let’s Make the First Move Together
-          </h1>
-          <p className="font-inter font-normal text-lg">
-            Whether you’re a caregiver, clinic, or provider, we’re ready when
-            you are. Book a session, ask a question, or just reach out. We’re
-            here to support you every step of the way.
-          </p>
-          <Button className="w-fit mt-10" variant={"default"}>
-            Get Started
-            <Image
-              src={"/arrow-right.svg"}
-              alt="Arrow Right"
-              width={40}
-              height={1}
-            />
-          </Button>
-        </div>
-        <Image src="/home-bg-6.svg" alt="Image" width={595} height={274} />
-      </section>
-      <section className="p-28 py-10">
-        <div className="rounded-xl bg-[#E139D6] flex py-10 px-16">
-          <div className="text-white max-w-3xl flex flex-col gap-5">
-            <h1 className="font-sans font-medium text-5xl">
-              Want to work with us?
-            </h1>
-            <p className="font-inter font-normal text-lg">
-              We’re always open to passionate professionals who care about
-              mental health and supporting children with neurodevelopmental
-              disorders. Send your resume to email@ornate.com — we’d love to
-              hear from you.
-            </p>
-            <Button className="w-fit mt-5 text-[#E139D6]" variant={"white"}>
-              Shoot us an email
-            </Button>
-          </div>
-          <Image
-            src={"/suitcase.svg"}
-            alt="Suitcase"
-            width={200}
-            height={161}
-            className="mx-auto"
-          />
-        </div>
-      </section>
+      <Ready />
+      <Cta />
     </div>
   );
 }
