@@ -10,6 +10,7 @@ import {
 import "./globals.css";
 import Header from "@/components/header";
 import type { Viewport } from "next";
+import Footer from "@/components/footer";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -67,6 +68,7 @@ export default function RootLayout({
       <body className="w-full flex flex-col justify-center items-center mx-auto">
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

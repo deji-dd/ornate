@@ -21,8 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import OurServices from "@/components/our-services";
 
 const missions = [
   {
@@ -43,39 +42,6 @@ const missions = [
 ];
 
 const solutions = [
-  {
-    title: "Autism Spectrum Evaluations",
-    description:
-      "We conduct thorough evaluations to determine if a child is on the autism spectrum and identify their needs.",
-  },
-  {
-    title: "Behavioral Health Support",
-    description:
-      "We offer practical strategies to support children with behavioral, sensory, and anxiety-related challenges.",
-  },
-  {
-    title: "Therapy & Counseling",
-    description:
-      "We provide therapy for children with  neurodevelopmental issues to support emotional regulation, communication, and social skills.",
-  },
-  {
-    title: "Parent/Caregiver Coaching",
-    description:
-      "One-on-one or group sessions that equip caregivers with tools to support their child’s growth and mental health.",
-  },
-  {
-    title: "Crisis Intervention",
-    description:
-      "Same-day or next-day virtual sessions for families facing urgent mental health or support concerns.",
-  },
-  {
-    title: "Telehealth Sessions",
-    description:
-      "Access expert care from the comfort of your home with secure, child-friendly virtual sessions.",
-  },
-];
-
-const solutions2 = [
   {
     title: "Confidentiality",
     description:
@@ -175,16 +141,7 @@ const steps = [
   },
 ];
 
-const routes = [
-  { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
-  { name: "About Us", path: "/about" },
-  { name: "Contact", path: "/contact" },
-];
-
 export default function Home() {
-  const pathname = usePathname();
-
   return (
     <div className="w-full">
       <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
@@ -379,33 +336,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="px-4 sm:px-8 lg:px-16 py-24 flex flex-col gap-16">
-        <div className="flex flex-col sm:flex-row gap-9 justify-between items-center">
-          <SectionTitle
-            section="our services"
-            title="Some Of Our Holistic Care Solutions"
-          />
-          <Button variant={"secondary"}>Book an Appointment</Button>
-        </div>
-        <div className="grid grid-cols-3 gap-12">
-          {solutions.map(({ title, description }, index) => (
-            <div
-              key={index}
-              className="bg-[#F8F8F8] flex flex-col rounded-md p-10 hover:bg-[#F8D3F6] hover:border hover:border-[#F2B7EE] cursor-pointer gap-7"
-            >
-              <Image src={"/pink-star.svg"} alt="Star" width={40} height={40} />
-              <div className="flex flex-col gap-3">
-                <h1 className="capitalize font-sans font-bold text-xl">
-                  {title}
-                </h1>
-                <p className="text-black/80 font-inter font-normal text-sm">
-                  {description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+
+      <OurServices />
+
       {/* not responsive yet */}
       <section className="flex p-16 gap-3">
         <div
@@ -439,7 +372,7 @@ export default function Home() {
             />
           </Button>
           <div className="grid grid-cols-3 gap-3">
-            {solutions2.map(({ title, description, icon }, index) => {
+            {solutions.map(({ title, description, icon }, index) => {
               return (
                 <div
                   key={index}
@@ -722,72 +655,6 @@ export default function Home() {
           />
         </div>
       </section>
-      <footer className="p-16 py-9 text-white">
-        <div className="bg-[#222222] grid p-9 gap-12 rounded-xl shadow-2xl">
-          <div className="flex justify-between items-center">
-            <div className="flex gap-3 items-center">
-              <Image
-                src="/logo.svg"
-                alt="Logo"
-                width={58.3}
-                height={48.81}
-                className="w-10 sm:w-[58.3px] h-auto" // Responsive logo
-              />
-              <h1 className="font-fascinate text-white text-sm sm:text-base">
-                OHMS
-              </h1>
-            </div>
-            <nav className="hidden md:flex gap-3 lg:gap-5 items-center">
-              {routes.map(({ name, path }) => (
-                <Link
-                  className="font-medium text-white text-base"
-                  key={path}
-                  href={path}
-                >
-                  {name}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex gap-5">
-              <Link href={"#"}>
-                <Image
-                  alt="Facebook"
-                  src="/facebook.svg"
-                  width={24}
-                  height={24}
-                />
-              </Link>
-              <Link href={"#"}>
-                <Image
-                  alt="Instagram"
-                  src="/instagram.svg"
-                  width={24}
-                  height={24}
-                />
-              </Link>
-              <Link href={"#"}>
-                <Image
-                  alt="Twitter"
-                  src="/twitter.svg"
-                  width={24}
-                  height={24}
-                />
-              </Link>
-            </div>
-          </div>
-          <div className="flex gap-28 mx-auto items-center justify-center">
-            <p className="font-inter text-white/70 text-base">
-              Copyright © Ornate Health 2025
-            </p>
-            <Button
-              className="w-fit text-white hover:text-black"
-              variant={"white-outline"}
-            >
-              Back to Top
-            </Button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
