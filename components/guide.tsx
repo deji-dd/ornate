@@ -27,7 +27,7 @@ export default function Guide() {
     <section className="flex p-16 gap-3">
       <div
         className="w-xl h-[620px] bg-center bg-cover bg-[#000000] p-5 flex flex-col justify-between"
-        style={{ backgroundImage: "url('/home-bg-3.jpg')" }}
+        style={{ backgroundImage: "url('/guide-bg.jpg')" }}
       >
         <Image
           alt="Play Button"
