@@ -51,12 +51,14 @@ export default function Header() {
       <Sheet>
         <div className="flex items-center gap-2">
           {/* Book Appointment (hidden on mobile) */}
-          <Button
-            variant={"default"}
-            className="hidden md:flex font-medium text-sm lg:text-base capitalize"
-          >
-            Book Appointment
-          </Button>
+          <Link href="/service-request">
+            <Button
+              variant={"default"}
+              className="hidden md:flex font-medium text-sm lg:text-base capitalize"
+            >
+              Book Appointment
+            </Button>
+          </Link>
 
           {/* Mobile Hamburger */}
           <SheetTrigger asChild>

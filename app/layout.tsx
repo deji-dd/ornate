@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${fascinateInline.variable} ${dmSans.variable} ${lato.variable} ${abrilFatface.variable} ${inter.variable} ${manrope.variable} antialiased`}
     >
-      <body className="w-full flex flex-col justify-center items-center mx-auto">
+      <body className="w-full max-w-[1440px] flex flex-col justify-center items-center mx-auto">
         <Header />
         {children}
         <Footer />

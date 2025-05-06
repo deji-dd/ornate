@@ -23,6 +23,7 @@ import Guide from "@/components/guide";
 import Ready from "@/components/ready";
 import Cta from "@/components/cta";
 import WhatWeDo from "@/components/what-we-do";
+import Link from "next/link";
 
 const missions = [
   {
@@ -126,9 +127,9 @@ export default function Home() {
     <div className="w-full">
       <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
         {/* Hero row: text + image */}
-        <div className="flex container flex-col-reverse lg:flex-row items-center gap-8 lg:gap-24 w-full max-w-7xl">
+        <div className="flex container flex-col-reverse lg:flex-row gap-8 lg:gap-24 w-full max-w-7xl">
           {/* Text block */}
-          <div className="flex flex-col gap-6 text-center lg:text-left lg:flex-1">
+          <div className="flex flex-col gap-6 text-center mt-5 lg:text-left lg:flex-1">
             <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-7xl">
               Helping You Access the Care You Deserve
             </h1>
@@ -138,18 +139,22 @@ export default function Home() {
               get the care they need without stress or confusion.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-7 justify-center items-center lg:justify-start">
-              <Button
-                variant="default"
-                className="uppercase font-semibold w-fit"
-              >
-                get started
-              </Button>
-              <Button
-                variant="outline"
-                className="uppercase font-semibold text-[#4B546D] w-fit"
-              >
-                learn how it works
-              </Button>
+              <Link href="/service-request">
+                <Button
+                  variant="default"
+                  className="capitalize font-semibold w-fit"
+                >
+                  get started
+                </Button>
+              </Link>
+              <Link href="/about">
+                <Button
+                  variant="outline"
+                  className="capitalize font-semibold text-[#4B546D] w-fit"
+                >
+                  learn how it works
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -197,7 +202,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="sm:flex-row flex flex-col pb-14 pt-28 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
+      <section className="sm:flex-row flex flex-col pb-14 pt-12 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
         <div className="flex flex-col container mt-9 gap-24">
           <SectionTitle
             section="about us"
@@ -231,7 +236,7 @@ export default function Home() {
           <div className="bg-[#F8D3F6] capitalize p-4 sm:w-md rounded-xl">
             Our Mission
           </div>
-          <div className="grid grid-cols-1 gap-12 sm:ps-12">
+          <div className="grid grid-cols-1 gap-12">
             {missions.map(({ title, description }, index) => (
               <div key={index} className="flex flex-col gap-3 sm:gap-0">
                 <div className="flex gap-3">
@@ -258,92 +263,119 @@ export default function Home() {
       <OurServices />
       <Guide />
 
-      {/* not responsive yet */}
-
-      <section className="flex flex-col p-16 gap-12 bg-[#F8F8F8]">
+      <section className="flex flex-col p-8 sm:p-16 gap-12 bg-[#F8F8F8]">
         <SectionTitle section="reviews" title="What Our Clients Say" />
-        <Carousel
-          plugins={[
-            Autoplay({
-              delay: 2000,
-            }),
-          ]}
-          opts={{
-            align: "center",
-            loop: true,
-          }}
-          className="w-full max-w-7xl self-center"
-        >
-          <CarouselContent>
-            {reviews.map(({ review, profile, name }, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
-                <div className="rounded-xl flex flex-col bg-white">
-                  <div className="p-10 flex flex-col gap-5">
-                    <Image
-                      alt="Quotes"
-                      src={"/quotes.svg"}
-                      width={37.5}
-                      height={37.5}
-                    />
-                    <p className="font-manrope font-normal text-sm">{review}</p>
+        <div className="p-8 sm:p-0">
+          <Carousel
+            plugins={[
+              Autoplay({
+                delay: 2000,
+              }),
+            ]}
+            opts={{
+              align: "center",
+              loop: true,
+            }}
+            className="w-full max-w-7xl self-center"
+          >
+            <CarouselContent>
+              {reviews.map(({ review, profile, name }, index) => (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
+                  <div className="rounded-xl flex flex-col bg-white">
+                    <div className="p-10 flex flex-col gap-5">
+                      <Image
+                        alt="Quotes"
+                        src={"/quotes.svg"}
+                        width={37.5}
+                        height={37.5}
+                      />
+                      <p className="font-manrope font-normal text-sm">
+                        {review}
+                      </p>
+                    </div>
+                    <div className="w-full bg-[#F8D3F6] px-10 py-3 flex gap-3 items-center rounded-b-xl">
+                      <Image
+                        alt="Profile"
+                        src={profile}
+                        width={40}
+                        height={40}
+                      />
+                      <p className="font-inter font-medium text-xl">{name}</p>
+                    </div>
                   </div>
-                  <div className="w-full bg-[#F8D3F6] px-10 py-3 flex gap-3 items-center rounded-b-xl">
-                    <Image alt="Profile" src={profile} width={40} height={40} />
-                    <p className="font-inter font-medium text-xl">{name}</p>
-                  </div>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious variant={"black"} />
-          <CarouselNext variant={"black"} />
-        </Carousel>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious variant={"black"} />
+            <CarouselNext variant={"black"} />
+          </Carousel>
+        </div>
       </section>
-      <section className="flex flex-col p-16 gap-12 bg-white">
-        <h1 className="font-sans font-bold text-4xl text-center">
-          Get started in 4 easy steps
+
+      <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-16 flex flex-col gap-12 bg-white">
+        <h1 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-center">
+          Get started in 5 easy steps
         </h1>
-        <div className="flex">
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Left image panel */}
           <div
-            className="bg-center bg-cover bg-no-repeat w-xl p-12 flex flex-col justify-between rounded-xl"
+            className="bg-center bg-cover bg-no-repeat w-full lg:w-1/2 p-6 sm:p-10 lg:p-12 flex flex-col justify-between rounded-xl min-h-[300px] sm:min-h-[400px] lg:min-h-[500px]"
             style={{ backgroundImage: "url('/home-bg-4.png')" }}
           >
-            <Button className="w-fit" variant={"black"}>
+            <Button className="w-fit" variant="black">
               How It Works
             </Button>
-            <h1 className="font-sans font-medium text-5xl">
+            <h1 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl mt-4">
               Flexible Booking, Your Way
             </h1>
           </div>
-          <div className="grid w-2xl grid-cols-1 gap-16 -ms-7">
-            {steps.map(({ title, description }, index) => {
-              return (
-                <div key={index} className="flex gap-9">
-                  <Button variant={"black"} className="rounded-full size-14">
-                    {index + 1}
-                  </Button>
-                  <div className="flex flex-col gap-1">
-                    <h2 className="font-sans font-normal text-2xl">{title}</h2>
-                    <p className="font-inter font-normal text-base">
-                      {description}
-                    </p>
-                  </div>
+
+          {/* Right steps panel */}
+          <div className="w-full lg:w-1/2 grid grid-cols-1 gap-10 lg:-ms-14">
+            {steps.map(({ title, description }, index) => (
+              <div key={index} className="flex items-start gap-6">
+                <Button
+                  variant="black"
+                  className="rounded-full size-12 sm:size-14"
+                >
+                  {index + 1}
+                </Button>
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-sans font-normal text-xl sm:text-2xl">
+                    {title}
+                  </h2>
+                  <p className="font-inter font-normal text-sm sm:text-base text-black/80">
+                    {description}
+                  </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
-        <p className="text-center max-w-2xl self-center font-sans text-lg">
+
+        <p className="text-center max-w-2xl self-center font-sans text-base sm:text-lg text-black/80 px-2">
           We respect your time and your journey. Our process is smooth, secure,
           and focused on making sure you feel confident every step of the way.
         </p>
       </section>
-      <section className="p-16 flex flex-col gap-24">
-        <div className="flex gap-12">
-          <Image src={"/faq-bg.svg"} alt="FAQ" width={576} height={584} />
-          <div className="flex flex-col gap-9">
+
+      <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-12 flex flex-col gap-5 sm:gap-12">
+        <div className="flex flex-col lg:flex-row gap-12 items-start">
+          <Image
+            src="/faq-bg.svg"
+            alt="FAQ"
+            width={576}
+            height={584}
+            className="w-full max-w-md self-center"
+          />
+          <div className="flex flex-col gap-9 w-full">
             <SectionTitle section="FAQS" title="Your Questions Answered" />
-            <Accordion type="single" collapsible className="max-w-xl gap-3">
+            <Accordion
+              type="single"
+              collapsible
+              className="w-full max-w-xl gap-3"
+            >
               <AccordionItem value="item-1">
                 <AccordionTrigger>
                   How can I schedule an appointment?
@@ -384,10 +416,12 @@ export default function Home() {
             </Accordion>
           </div>
         </div>
-        <div className="p-3 rounded-xl bg-[#F8D3F6] font-inter font-semibold text-lg max-w-xl self-center">
-          Insurance we accept- MA, Ucare, BCBS, Health partners.
+
+        <div className="px-4 py-3 rounded-xl bg-[#F8D3F6] font-inter font-semibold text-base sm:text-lg max-w-xl self-center text-center">
+          Insurance we accept – MA, Ucare, BCBS, Health Partners.
         </div>
       </section>
+
       <Ready />
       <Cta />
     </div>

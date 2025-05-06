@@ -4,51 +4,71 @@ import { Button } from "@/components/ui/button";
 export default function Cta() {
   return (
     <>
-      <section className="mx-auto grid grid-cols-2 gap-10 p-16">
+      {/* First CTA */}
+      <section className="container mx-auto px-4 sm:px-8 lg:px-16 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+        {/* Text */}
         <div className="flex flex-col gap-5">
-          <h1 className="font-sans font-medium text-5xl">
+          <h1 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl">
             Let’s Make the First Move Together
           </h1>
-          <p className="font-inter font-normal text-lg">
+          <p className="font-inter text-base sm:text-lg">
             Whether you’re a caregiver, clinic, or provider, we’re ready when
             you are. Book a session, ask a question, or just reach out. We’re
             here to support you every step of the way.
           </p>
-          <Button className="w-fit mt-10" variant={"default"}>
+          <Button className="w-fit mt-6 sm:mt-8" variant="default">
             Get Started
             <Image
-              src={"/arrow-right.svg"}
+              src="/arrow-right.svg"
               alt="Arrow Right"
-              width={40}
-              height={1}
+              width={24}
+              height={24}
+              className="inline-block ml-2"
             />
           </Button>
         </div>
-        <Image src="/home-bg-6.svg" alt="Image" width={595} height={274} />
+
+        {/* Image */}
+        <div className="w-full flex justify-center lg:justify-end">
+          <Image
+            src="/home-bg-6.svg"
+            alt="Illustration"
+            width={595}
+            height={274}
+            className="w-full max-w-sm sm:max-w-md lg:max-w-none"
+          />
+        </div>
       </section>
-      <section className="p-28 py-10">
-        <div className="rounded-xl bg-[#E139D6] flex py-10 px-16">
-          <div className="text-white max-w-3xl flex flex-col gap-5">
-            <h1 className="font-sans font-medium text-5xl">
+
+      {/* Hiring CTA */}
+      <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-16">
+        <div className="bg-[#E139D6] rounded-xl flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-16 p-6 sm:p-10 lg:p-16">
+          {/* Text */}
+          <div className="text-white flex-1 flex flex-col gap-4">
+            <h2 className="font-sans font-medium text-2xl sm:text-3xl lg:text-5xl">
               Want to work with us?
-            </h1>
-            <p className="font-inter font-normal text-lg">
+            </h2>
+            <p className="font-inter text-base sm:text-lg">
               We’re always open to passionate professionals who care about
               mental health and supporting children with neurodevelopmental
               disorders. Send your resume to email@ornate.com — we’d love to
               hear from you.
             </p>
-            <Button className="w-fit mt-5 text-[#E139D6]" variant={"white"}>
+            <Button className="w-fit mt-4" variant="white">
               Shoot us an email
             </Button>
           </div>
-          <Image
-            src={"/suitcase.svg"}
-            alt="Suitcase"
-            width={200}
-            height={161}
-            className="mx-auto"
-          />
+
+          {/* Illustration */}
+          <div className="flex justify-center lg:justify-end flex-1">
+            <Image
+              src="/suitcase.svg"
+              alt="Suitcase"
+              width={200}
+              height={161}
+              className="w-20 sm:w-24 md:w-32 lg:w-auto"
+            />
+          </div>
         </div>
       </section>
     </>

@@ -37,26 +37,29 @@ const solutions = [
 
 export default function OurServices() {
   return (
-    <section className="px-4 sm:px-8 lg:px-16 py-24 flex flex-col gap-16">
-      <div className="flex flex-col sm:flex-row gap-9 justify-between items-center">
+    <section className="px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-0 flex flex-col gap-12 sm:gap-16">
+      {/* Header: stacks on xs, row on sm+ */}
+      <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-6 sm:gap-9">
         <SectionTitle
           section="our services"
           title="Some Of Our Holistic Care Solutions"
         />
-        <Button variant={"secondary"}>Book an Appointment</Button>
+        <Button variant="secondary">Book an Appointment</Button>
       </div>
-      <div className="grid grid-cols-3 gap-12">
+
+      {/* Cards grid: 1 col on xs, 2 on md, 3 on lg */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
         {solutions.map(({ title, description }, index) => (
           <div
             key={index}
-            className="bg-[#F8F8F8] flex flex-col rounded-md p-10 hover:bg-[#F8D3F6] hover:border hover:border-[#F2B7EE] cursor-pointer gap-7"
+            className="bg-[#F8F8F8] flex flex-col rounded-md p-6 sm:p-8 lg:p-10 hover:bg-[#F8D3F6] hover:border hover:border-[#F2B7EE] cursor-pointer gap-4 sm:gap-6 lg:gap-7"
           >
-            <Image src={"/pink-star.svg"} alt="Star" width={40} height={40} />
-            <div className="flex flex-col gap-3">
-              <h1 className="capitalize font-sans font-bold text-xl">
+            <Image src="/pink-star.svg" alt="Star" width={40} height={40} />
+            <div className="flex flex-col gap-2 sm:gap-3">
+              <h3 className="capitalize font-sans font-bold text-lg sm:text-xl">
                 {title}
-              </h1>
-              <p className="text-black/80 font-inter font-normal text-sm">
+              </h3>
+              <p className="text-black/80 font-inter font-normal text-sm sm:text-base">
                 {description}
               </p>
             </div>
