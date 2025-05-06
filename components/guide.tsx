@@ -39,8 +39,9 @@ export default function Guide() {
           className="self-end"
         />
         <div className="flex gap-4">
-          <Button variant="white">Book Now</Button>
-          <Button variant="white-outline">Check Availability</Button>
+          <Link href={"/service-request"}>
+            <Button variant="white">Book Now</Button>
+          </Link>
         </div>
       </div>
 

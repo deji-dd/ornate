@@ -3,6 +3,7 @@ import Cta from "@/components/cta";
 import Guide from "@/components/guide";
 import OurServices from "@/components/our-services";
 import ServiceRequestForm from "@/components/service-request-form";
+import Image from "next/image";
 
 const services = [
   {
@@ -60,8 +61,29 @@ export default function Services() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {services.map(({ title, description, bg }, index) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0">
+          <Image
+            src="/services-1.svg"
+            alt="Service 1"
+            width={500}
+            height={500}
+            className="w-full h-full object-cover"
+          />
+          <Image
+            src="/services-2.svg"
+            alt="Service 2"
+            width={500}
+            height={500}
+            className="w-full h-full object-cover"
+          />
+          <Image
+            src="/services-3.svg"
+            alt="Service 3"
+            width={500}
+            height={500}
+            className="w-full h-full object-cover"
+          />
+          {/* {services.map(({ title, description, bg }, index) => (
             <div
               key={index}
               className="relative w-full h-96 md:min-h-[500px] p-1 bg-cover bg-center rounded-xl flex flex-col justify-end"
@@ -91,7 +113,7 @@ export default function Services() {
                 )}
               </div>
             </div>
-          ))}
+          ))} */}
         </div>
       </section>
 
