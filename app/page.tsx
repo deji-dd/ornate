@@ -16,7 +16,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components/ui/accordion-edit";
 
 import OurServices from "@/components/our-services";
 import Guide from "@/components/guide";

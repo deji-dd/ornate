@@ -1,11 +1,56 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+const services = [
+  {
+    title: "Comprehensive Multidisciplinary Evaluations (CMDE)",
+    description:
+      "These in-depth assessments help determine eligibility for waivered services, offering clarity and direction for your next steps.",
+    bg: "/services-bg-2.jpg",
+  },
+  {
+    title: "Diagnosis Assessment",
+    description:
+      "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
+    bg: "/services-bg-3.jpg",
+  },
+  {
+    title: "Mental Health Professional Services",
+    description:
+      "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
+    bg: "/services-bg-1.jpg",
+  },
+];
+
+const services2 = [
+  {
+    title: "QSP Support",
+    description:
+      "We help you access waivered ABA services by guiding you through the process.",
+  },
+  {
+    title: "Consulting",
+    description:
+      "We offer expert advice on neuro developmental disorders care.",
+  },
+  {
+    title: "Telehealth Support",
+    description:
+      "We guide on how to confidently use telehealth tools for remote care.",
+  },
+];
 
 export default function WhatWeDo() {
   return (
     <section
       style={{ backgroundImage: "url('/home-services-bg.png')" }}
-      className="w-full px-4 sm:px-8 lg:px-16 sm:gap-36 pt-4 sm:pt-16 bg-cover bg-no-repeat bg-center flex flex-col sm:flex-row gap-24 my-24"
+      className="w-full px-4 sm:px-8 lg:px-16 sm:gap-36 pt-4 min-h-72 sm:pt-16 bg-cover bg-no-repeat bg-center grid grid-cols-1 sm:grid-cols-2 gap-24 py-24 my-24"
     >
       <div className="flex flex-col sm:gap-64 gap-24">
         <Button variant={"black"} className="w-fit">
@@ -20,49 +65,44 @@ export default function WhatWeDo() {
         </div>
       </div>
       <div>
-        <div
-          className="bg-cover bg-no-repeat bg-center flex flex-col justify-end p-5  sm:w-[650px] sm:h-[418px] rounded-xl"
-          style={{ backgroundImage: "url('/home-services-bg-2.jpg')" }}
-        >
-          <div className="bg-white/70 w-full flex flex-col rounded-md p-5 gap-3 items-center sm:items-start text-center sm:text-left">
-            <h1 className="capitalize font-sans font-bold text-xl">
-              Comprehensive Multidisciplinary Evaluations (CMDE)
-            </h1>
-            <p className="text-black/80 font-inter font-normal text-sm">
-              These in-depth assessments help determine eligibility for waivered
-              services, offering clarity and direction for your next steps.
-            </p>
-            <Button className="w-fit" variant={"default"}>
-              Get Started
-              <Image
-                src={"/arrow-right.svg"}
-                alt="Arrow Right"
-                width={40}
-                height={1}
-              />
-            </Button>
-          </div>
-        </div>
-        <div className="flex flex-col py-4 divide-y divide-black font-sans font-bold">
-          <div className="flex justify-between py-4">
-            <p className="capitalize">Diagnostic Assessment</p>
-            <Image
-              src={"/arrow-black-right.svg"}
-              alt="Arrow Right"
-              width={48}
-              height={1}
-            />
-          </div>
-          <div className="flex justify-between py-4">
-            <p className="capitalize">Mental Health Professional Services</p>
-            <Image
-              src={"/arrow-black-right.svg"}
-              alt="Arrow Right"
-              width={48}
-              height={1}
-            />
-          </div>
-        </div>
+        <Accordion defaultValue="item-1" type="single">
+          {services.map(({ title, description, bg }, index) => (
+            <AccordionItem value={`item-${index + 1}`} key={index}>
+              <AccordionTrigger>{title}</AccordionTrigger>
+              <AccordionContent>
+                <div
+                  key={index}
+                  className="relative w-full h-96 md:min-h-[500px] p-1 bg-cover bg-center rounded-xl flex flex-col justify-end"
+                  style={{ backgroundImage: `url(${bg})` }}
+                >
+                  <div className="bg-white w-full p-4 flex flex-col gap-2 rounded-xl text-center sm:text-left">
+                    <h3 className="capitalize font-sans font-bold text-lg sm:text-xl">
+                      {title}
+                    </h3>
+                    <p className="text-black/80 font-inter text-sm sm:text-base">
+                      {description}
+                    </p>
+
+                    {index === 2 && (
+                      <div className="mt-2 flex justify-center sm:justify-start -space-x-3">
+                        {services2.map(({ title: t2, description: d2 }, i2) => (
+                          <div
+                            key={i2}
+                            className="bg-[#F8D3F6] border border-black rounded-xl p-2"
+                          >
+                            <p className="font-inter text-xs">
+                              <span className="font-medium">{t2}</span> – {d2}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
