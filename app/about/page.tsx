@@ -6,9 +6,10 @@ import Image from "next/image";
 export default function About() {
   return (
     <div className="w-full">
-      <section className="p-16 flex flex-col leading- items-center justify-center gap-12">
-        <div className="flex flex-12 gap-28">
-          <p className="font-sans font-medium text-[#22495F] leading-10 text-xl">
+      <section className="px-4 sm:px-8 lg:px-16 py-12 flex flex-col gap-12">
+        {/* Intro text + image */}
+        <div className="flex flex-col lg:flex-row items-center gap-8">
+          <p className="flex-1 font-sans font-medium text-base sm:text-lg text-[#22495F] leading-relaxed">
             At Ornate Mental Health Services, we believe every child deserves to
             be seen, understood, and supported—especially those with
             neurodevelopmental disorders such as autism, cerebral palsy, ADHD,
@@ -17,20 +18,24 @@ export default function About() {
             guidance they need to access essential services with clarity and
             confidence.
           </p>
-          <Image
-            alt="Image"
-            src="/guide-bg.jpg"
-            width={485}
-            height={274}
-            className="rounded-xl"
-          />
+          <div className="flex-1 w-full lg:w-auto">
+            <Image
+              alt="Illustration"
+              src="/guide-bg.jpg"
+              width={485}
+              height={274}
+              className="w-full h-auto rounded-xl"
+            />
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-16">
-          <div className="bg-[#F8D3F6] p-10 flex flex-col gap-3 rounded-xl">
-            <h1 className="uppercase text-[#22495F] font-sans font-semibold text-xl">
+
+        {/* Mission & Vision */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="bg-[#F8D3F6] p-6 sm:p-8 lg:p-10 flex flex-col gap-3 rounded-xl">
+            <h3 className="uppercase text-[#22495F] font-sans font-semibold text-lg sm:text-xl">
               Our Mission
-            </h1>
-            <p className="font-inter leading-8 text-[#1E2D3B]">
+            </h3>
+            <p className="font-inter text-sm sm:text-base leading-relaxed text-[#1E2D3B]">
               To provide compassionate, personalized evaluations and support
               services that empower children with neurodevelopmental disorders
               and their families to access the care they deserve.
@@ -40,11 +45,11 @@ export default function About() {
               support.
             </p>
           </div>
-          <div className="bg-[#F8D3F6] p-10 flex flex-col gap-3 rounded-xl">
-            <h1 className="uppercase text-[#22495F] font-sans font-semibold text-xl">
+          <div className="bg-[#F8D3F6] p-6 sm:p-8 lg:p-10 flex flex-col gap-3 rounded-xl">
+            <h3 className="uppercase text-[#22495F] font-sans font-semibold text-lg sm:text-xl">
               Our Vision
-            </h1>
-            <p className="font-inter leading-8 text-[#1E2D3B]">
+            </h3>
+            <p className="font-inter text-sm sm:text-base leading-relaxed text-[#1E2D3B]">
               A world where every child receives early, meaningful, and
               accessible care regardless of background or circumstance. We
               envision a future where families feel seen, supported, and never
@@ -54,6 +59,7 @@ export default function About() {
           </div>
         </div>
       </section>
+
       <Choose />
       <WhatWeDo />
 

@@ -1,6 +1,7 @@
 import SectionTitle from "@/components/section-title";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 
 const solutions = [
   {
@@ -44,7 +45,9 @@ export default function OurServices() {
           section="our services"
           title="Some Of Our Holistic Care Solutions"
         />
-        <Button variant="secondary">Book an Appointment</Button>
+        <Link href="/service-request">
+          <Button variant="secondary">Book an Appointment</Button>
+        </Link>
       </div>
 
       {/* Cards grid: 1 col on xs, 2 on md, 3 on lg */}

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Cta() {
   return (
     <>
       {/* First CTA */}
-      <section className="container mx-auto px-4 sm:px-8 lg:px-16 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+      <section className="container mx-auto px-4 sm:px-8 lg:px-16 py-0 sm:py-5 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         {/* Text */}
         <div className="flex flex-col gap-5">
           <h1 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl">
@@ -16,16 +17,18 @@ export default function Cta() {
             you are. Book a session, ask a question, or just reach out. We’re
             here to support you every step of the way.
           </p>
-          <Button className="w-fit mt-6 sm:mt-8" variant="default">
-            Get Started
-            <Image
-              src="/arrow-right.svg"
-              alt="Arrow Right"
-              width={24}
-              height={24}
-              className="inline-block ml-2"
-            />
-          </Button>
+          <Link href={"/service-request"}>
+            <Button className="w-fit mt-6 sm:mt-8" variant="default">
+              Get Started
+              <Image
+                src="/arrow-right.svg"
+                alt="Arrow Right"
+                width={24}
+                height={24}
+                className="inline-block ml-2"
+              />
+            </Button>
+          </Link>
         </div>
 
         {/* Image */}
@@ -54,9 +57,11 @@ export default function Cta() {
               disorders. Send your resume to email@ornate.com — we’d love to
               hear from you.
             </p>
-            <Button className="w-fit mt-4" variant="white">
-              Shoot us an email
-            </Button>
+            <Link href="/contact">
+              <Button className="w-fit mt-4" variant="white">
+                Shoot us an email
+              </Button>
+            </Link>
           </div>
 
           {/* Illustration */}

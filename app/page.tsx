@@ -20,7 +20,7 @@ import {
 
 import OurServices from "@/components/our-services";
 import Guide from "@/components/guide";
-import Ready from "@/components/ready";
+import ServiceRequestForm from "@/components/service-request-form";
 import Cta from "@/components/cta";
 import WhatWeDo from "@/components/what-we-do";
 import Link from "next/link";
@@ -422,7 +422,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Ready />
+      <ServiceRequestForm />
       <Cta />
     </div>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const solutions = [
   {
@@ -24,7 +25,7 @@ const solutions = [
 
 export default function Guide() {
   return (
-    <section className="px-4 sm:px-8 lg:px-16 py-0 sm:py-16 flex flex-col lg:flex-row gap-8 lg:gap-0">
+    <section className="px-4 sm:px-8 lg:px-16 py-16 flex flex-col lg:flex-row gap-8 lg:gap-0">
       {/* Left hero/video panel */}
       <div
         className="w-full lg:w-3/7 h-64 sm:h-80 md:h-96 lg:h-[620px] bg-center bg-cover bg-[#000] p-4 sm:p-6 lg:p-8 flex flex-col justify-between rounded-xl"
@@ -49,18 +50,20 @@ export default function Guide() {
           Whether {"you're"} a caregiver, or clinic, {"we're"} here to guide you
           every step of the way.
         </h2>
-        <Button
-          variant="black"
-          className="capitalize w-fit flex items-center gap-2"
-        >
-          Get Started
-          <Image
-            src="/arrow-right.svg"
-            alt="Arrow Right"
-            width={24}
-            height={24}
-          />
-        </Button>
+        <Link href="/service-request">
+          <Button
+            variant="black"
+            className="capitalize w-fit flex items-center gap-2"
+          >
+            Get Started
+            <Image
+              src="/arrow-right.svg"
+              alt="Arrow Right"
+              width={24}
+              height={24}
+            />
+          </Button>
+        </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {solutions.map(({ title, description, icon }, index) => (

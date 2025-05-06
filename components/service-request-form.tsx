@@ -4,7 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "./ui/checkbox";
 
-export default function Ready() {
+export default function ServiceRequestForm({ page }: { page?: string }) {
   return (
     <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-16">
       <div
@@ -12,15 +12,17 @@ export default function Ready() {
         style={{ backgroundImage: "url('/home-bg-5.png')" }}
       >
         {/* Heading */}
-        <div className="flex flex-col gap-4 text-center">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium font-sans">
-            Ready To Take The First Step Toward Better Care?
-          </h1>
-          <p className="text-sm sm:text-base lg:text-lg font-inter">
-            Start by filling out our request form with your name, contact
-            details, and the services you’re interested in.
-          </p>
-        </div>
+        {!page && (
+          <div className="flex flex-col gap-4 text-center">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium font-sans">
+              Ready To Take The First Step Toward Better Care?
+            </h1>
+            <p className="text-sm sm:text-base lg:text-lg font-inter">
+              Start by filling out our request form with your name, contact
+              details, and the services you’re interested in.
+            </p>
+          </div>
+        )}
 
         {/* Form container */}
         <div className="w-full flex justify-center">
