@@ -9,7 +9,7 @@ export default function ServiceRequest() {
         </h1>
         <p className="text-sm sm:text-base lg:text-lg font-inter">
           Start by filling out our request form with your name, contact details,
-          and the services you're interested in.
+          and the services {"you're"} interested in.
         </p>
       </div>
       <ServiceRequestForm page="service request" />

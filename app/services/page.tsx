@@ -5,45 +5,6 @@ import OurServices from "@/components/our-services";
 import ServiceRequestForm from "@/components/service-request-form";
 import Image from "next/image";
 
-const services = [
-  {
-    title: "Comprehensive Multidisciplinary Evaluations (CMDE)",
-    description:
-      "These in-depth assessments help determine eligibility for waivered services, offering clarity and direction for your next steps.",
-    bg: "/services-bg-2.jpg",
-  },
-  {
-    title: "Diagnosis Assessment",
-    description:
-      "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
-    bg: "/services-bg-3.jpg",
-  },
-  {
-    title: "Mental Health Professional Services",
-    description:
-      "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
-    bg: "/services-bg-1.jpg",
-  },
-];
-
-const services2 = [
-  {
-    title: "QSP Support",
-    description:
-      "We help you access waivered ABA services by guiding you through the process.",
-  },
-  {
-    title: "Consulting",
-    description:
-      "We offer expert advice on neuro developmental disorders care.",
-  },
-  {
-    title: "Telehealth Support",
-    description:
-      "We guide on how to confidently use telehealth tools for remote care.",
-  },
-];
-
 export default function Services() {
   return (
     <div className="w-full">
@@ -83,37 +44,6 @@ export default function Services() {
             height={500}
             className="w-full h-full object-cover"
           />
-          {/* {services.map(({ title, description, bg }, index) => (
-            <div
-              key={index}
-              className="relative w-full h-96 md:min-h-[500px] p-1 bg-cover bg-center rounded-xl flex flex-col justify-end"
-              style={{ backgroundImage: `url(${bg})` }}
-            >
-              <div className="bg-white w-full p-4 flex flex-col gap-2 rounded-xl text-center sm:text-left">
-                <h3 className="capitalize font-sans font-bold text-lg sm:text-xl">
-                  {title}
-                </h3>
-                <p className="text-black/80 font-inter text-sm sm:text-base">
-                  {description}
-                </p>
-
-                {index === 2 && (
-                  <div className="mt-2 flex justify-center sm:justify-start -space-x-3">
-                    {services2.map(({ title: t2, description: d2 }, i2) => (
-                      <div
-                        key={i2}
-                        className="bg-[#F8D3F6] border border-black rounded-xl p-2"
-                      >
-                        <p className="font-inter text-xs">
-                          <span className="font-medium">{t2}</span> – {d2}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))} */}
         </div>
       </section>
 
