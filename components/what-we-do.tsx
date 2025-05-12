@@ -49,9 +49,9 @@ export default function WhatWeDo() {
   return (
     <section
       style={{ backgroundImage: "url('/home-services-bg.png')" }}
-      className="w-full px-4 sm:px-8 lg:px-16 sm:gap-36 pt-4 min-h-72 sm:pt-16 bg-cover bg-no-repeat bg-center grid grid-cols-1 sm:grid-cols-2 gap-24 py-24 my-24"
+      className="w-full px-4 sm:px-8 lg:px-16 sm:gap-36 pt-4 min-h-72 sm:pt-16 bg-cover bg-no-repeat bg-center grid grid-cols-1 sm:grid-cols-2 gap-5 py-24 my-24"
     >
-      <div className="flex flex-col sm:gap-64 gap-24">
+      <div className="flex flex-col sm:gap-64 gap-5">
         <Button variant={"black"} className="w-fit">
           # Services
         </Button>

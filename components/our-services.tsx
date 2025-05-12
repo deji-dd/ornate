@@ -45,7 +45,7 @@ export default function OurServices() {
           section="our services"
           title="Some Of Our Holistic Care Solutions"
         />
-        <Link href="/service-request">
+        <Link href="/service-request" className="hidden sm:block">
           <Button variant="secondary">Book an Appointment</Button>
         </Link>
       </div>

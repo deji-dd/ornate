@@ -127,9 +127,9 @@ export default function Home() {
     <div className="w-full">
       <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
         {/* Hero row: text + image */}
-        <div className="flex container flex-col-reverse lg:flex-row gap-8 lg:gap-24 w-full max-w-7xl">
+        <div className="flex container flex-col lg:flex-row gap-8 lg:gap-24 w-full max-w-7xl">
           {/* Text block */}
-          <div className="flex flex-col gap-6 text-center mt-5 lg:text-left lg:flex-1">
+          <div className="flex flex-col gap-6 text-center sm:mt-5 lg:text-left lg:flex-1">
             <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-7xl">
               Helping You Access the Care You Deserve
             </h1>
@@ -140,10 +140,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-7 justify-center items-center lg:justify-start">
               <Link href="/service-request">
-                <Button
-                  variant="default"
-                  className="capitalize font-semibold w-fit"
-                >
+                <Button variant="default" className="capitalize font-semibold">
                   get started
                 </Button>
               </Link>
@@ -173,7 +170,7 @@ export default function Home() {
         {/* Core services */}
         <div className="mt-12 w-full max-w-7xl">
           {/* Heading */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 mb-4">
+          <div className="flex flex-row items-center gap-3 mb-4">
             <Image alt="Star" src="/star.svg" width={40} height={40} />
             <h2 className="capitalize font-abril text-2xl sm:text-3xl text-[#222222]">
               our core services
@@ -208,15 +205,18 @@ export default function Home() {
             section="about us"
             title="Transforming Lives Through Care"
           />
-          <div className="border border-[#E2E2E2] flex-col flex sm:flex-row gap-7 rounded-2xl sm:w-xl">
-            <Image
-              alt="Placeholder"
-              src="/home-about-placeholder.svg"
-              width={232}
-              height={285}
-              className="self-center"
-            />
-            <div className="p-5 flex flex-col gap-5 text-center sm:text-left">
+          <div className="border border-[#E2E2E2] flex-col flex sm:flex-row gap-7 rounded-2xl sm:w-xl p-5">
+            <div className="w-full relative h-72 rounded-xl">
+              <Image
+                alt="Placeholder"
+                src="/home-about-placeholder.svg"
+                fill
+                // width={232}
+                // height={285}
+                className="self-center object-cover rounded-xl"
+              />
+            </div>
+            <div className=" flex flex-col gap-5 text-left">
               <h1 className="capitalize font-sans font-medium text-xl text-[#222222]">
                 Welcome Message from Our Founder
               </h1>
@@ -320,7 +320,7 @@ export default function Home() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left image panel */}
           <div
-            className="bg-center bg-cover bg-no-repeat w-full lg:w-1/2 p-6 sm:p-10 lg:p-12 flex flex-col justify-between rounded-xl min-h-[300px] sm:min-h-[400px] lg:min-h-[500px]"
+            className="bg-center bg-cover bg-no-repeat w-full lg:w-1/2 p-6 sm:p-10 lg:p-12 flex flex-col justify-between rounded-xl min-h-[200px] sm:min-h-[400px] lg:min-h-[500px]"
             style={{ backgroundImage: "url('/home-bg-4.png')" }}
           >
             <Button className="w-fit" variant="black">
@@ -334,7 +334,10 @@ export default function Home() {
           {/* Right steps panel */}
           <div className="w-full lg:w-1/2 grid grid-cols-1 gap-10 lg:-ms-14">
             {steps.map(({ title, description }, index) => (
-              <div key={index} className="flex items-start gap-6">
+              <div
+                key={index}
+                className="flex sm:flex-row flex-col items-start gap-6"
+              >
                 <Button
                   variant="black"
                   className="rounded-full size-12 sm:size-14"

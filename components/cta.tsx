@@ -8,7 +8,7 @@ export default function Cta() {
       {/* First CTA */}
       <section className="container mx-auto px-4 sm:px-8 lg:px-16 py-0 sm:py-5 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         {/* Text */}
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 text-center sm:text-left">
           <h1 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl">
             Let’s Make the First Move Together
           </h1>
@@ -47,7 +47,7 @@ export default function Cta() {
       <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-16">
         <div className="bg-[#E139D6] rounded-xl flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-16 p-6 sm:p-10 lg:p-16">
           {/* Text */}
-          <div className="text-white flex-1 flex flex-col gap-4">
+          <div className="text-white flex-1 flex flex-col gap-4 text-center sm:text-left">
             <h2 className="font-sans font-medium text-2xl sm:text-3xl lg:text-5xl">
               Want to work with us?
             </h2>
