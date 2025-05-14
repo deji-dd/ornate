@@ -56,9 +56,13 @@ export default function AvailabilityEditor() {
     })
       .then((r) => r.json())
       .then((data: unknown) => {
-        const existing = Array.isArray(data) ? (data as string[]) : [];
-        setFetchedSlots(existing);
-        setSlots(existing);
+        // Handle both response formats:
+        const slots = Array.isArray(data)
+          ? data
+          : (data as { slots?: string[] })?.slots || [];
+
+        setFetchedSlots(slots);
+        setSlots(slots);
       });
   }, [selectedDate, token, router, adminTimezone]);
 

@@ -21,7 +21,7 @@ import {
   Earth,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { format, formatInTimeZone } from "date-fns-tz";
+import { format, formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 
@@ -38,9 +38,9 @@ export default function ScheduleRequestForm() {
     additionalDetails: string[];
   } | null>(null);
 
-  const [availability, setAvailability] = useState<Record<string, string[]>>(
-    {},
-  );
+  const [availability, setAvailability] = useState<
+    Record<string, { slots: string[]; adminTimezone: string }>
+  >({});
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [timeSlots, setTimeSlots] = useState<string[]>([]);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -92,15 +92,11 @@ export default function ScheduleRequestForm() {
     })
       .then((res) => res.json())
       .then((data: unknown) => {
-        const availabilityData = data as Record<string, { slots: string[] }>;
-        const transformed = Object.entries(availabilityData).reduce(
-          (acc, [date, { slots }]) => {
-            acc[date] = slots;
-            return acc;
-          },
-          {} as Record<string, string[]>,
-        );
-        setAvailability(transformed);
+        const availabilityData = data as Record<
+          string,
+          { slots: string[]; adminTimezone: string }
+        >;
+        setAvailability(availabilityData);
       })
       .catch(console.error);
   }, []);
@@ -111,14 +107,17 @@ export default function ScheduleRequestForm() {
       setLookup({});
       return;
     }
-    const key = format(selectedDate, "yyyy-MM-dd"); // e.g. "2025-05-12"
-    const rawSlots = availability[key] || [];
+    const key = format(selectedDate, "yyyy-MM-dd");
+    const dateData = availability[key] || { slots: [], adminTimezone: "UTC" };
+    const rawSlots = dateData.slots;
+    const adminTz = dateData.adminTimezone;
 
     const displayLookup: Record<string, string> = {};
     const dispSlots = rawSlots.map((slot) => {
-      // parse “2025-05-12T14:00:00” in adminZone and format into targetZone
       const isoString = `${key}T${slot}:00`;
-      const disp = formatInTimeZone(isoString, targetZone, "HH:mm");
+      // Convert from admin's timezone to selected timezone
+      const zonedDate = fromZonedTime(isoString, adminTz);
+      const disp = formatInTimeZone(zonedDate, targetZone, "HH:mm");
       displayLookup[disp] = slot;
       return disp;
     });
@@ -130,14 +129,21 @@ export default function ScheduleRequestForm() {
   const handleSubmit = async () => {
     if (!sid || !selectedDate || !selectedTime) return;
     setSubmitting(true);
-    const date = selectedDate.toISOString().split("T")[0];
-    const adminSlot = lookup[selectedTime!];
+    const dateKey = format(selectedDate, "yyyy-MM-dd");
+    const adminSlot = lookup[selectedTime];
+    const adminTz = availability[dateKey]?.adminTimezone || "UTC";
 
     try {
       const res = await fetch("/api/schedule", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sid, date, time: adminSlot }),
+        body: JSON.stringify({
+          sid,
+          date: dateKey,
+          time: adminSlot,
+          adminTimezone: adminTz,
+          userTimezone: targetZone,
+        }),
       });
       if (!res.ok) throw new Error("Booking failed");
       // build a user‑friendly confirmation in their TZ
@@ -200,7 +206,7 @@ export default function ScheduleRequestForm() {
               fromDate={new Date()}
               disabled={(date) => {
                 const key = format(date, "yyyy-MM-dd");
-                return !availability[key]?.length;
+                return !availability[key]?.slots.length; // <-- Add .slots here
               }}
             />
 
@@ -223,9 +229,13 @@ export default function ScheduleRequestForm() {
                 <SelectItem value="pst">PST (GMT-8)</SelectItem>
               </SelectContent>
             </Select>
+          </div>
 
-            {/* Raw listing of available slots */}
-            {selectedDate && (
+          {/* Overlap: was summary panel */}
+          <div className="hidden lg:flex flex-col gap-4">
+            <h3 className="text-lg font-medium">Available Slots</h3>
+            {/* Mirrored listing for large screens */}
+            {selectedDate ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
                 {timeSlots.map((time) => (
                   <button
@@ -242,31 +252,6 @@ export default function ScheduleRequestForm() {
                       ? time
                       : `${time} ${timezone.toUpperCase()}`}
                   </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Overlap: was summary panel */}
-          <div className="hidden lg:flex flex-col gap-4">
-            <h3 className="text-lg font-medium">Available Slots</h3>
-            {/* Mirrored listing for large screens */}
-            {selectedDate ? (
-              <div className="flex flex-col gap-2">
-                {timeSlots.map((time) => (
-                  <span
-                    key={time}
-                    className={cn(
-                      "py-1 px-2 rounded text-sm",
-                      selectedTime === time
-                        ? "bg-pink-100 text-pink-600"
-                        : "bg-gray-100 text-gray-700",
-                    )}
-                  >
-                    {timezone === "local"
-                      ? time
-                      : `${time} ${timezone.toUpperCase()}`}
-                  </span>
                 ))}
               </div>
             ) : (
@@ -324,18 +309,28 @@ export default function ScheduleRequestForm() {
             <div className="flex items-start gap-2 text-muted-foreground">
               <CalendarCheck2 size={18} className="mt-0.5" />
               <span>
-                {scheduledDate
+                {scheduledDate && scheduledAdminSlot
                   ? formatInTimeZone(
-                      `${scheduledDate.toISOString().split("T")[0]}T${scheduledAdminSlot}:00`,
+                      fromZonedTime(
+                        // Create Date object in admin's timezone
+                        `${scheduledDate.toISOString().split("T")[0]}T${scheduledAdminSlot}:00`,
+                        availability[format(scheduledDate, "yyyy-MM-dd")]
+                          ?.adminTimezone || "UTC",
+                      ),
                       targetZone,
-                      "EEEE, MMMM d 'at' HH:mm",
+                      "EEEE, MMMM d 'at' h:mm a (zzz)",
                     )
                   : ""}
               </span>
             </div>
+            // 4. Update timezone display to show conversion
             <div className="flex items-start gap-2 text-muted-foreground">
               <Earth size={18} className="mt-0.5" />
-              <span>{targetZone}</span>
+              <span>
+                {availability[format(scheduledDate as Date, "yyyy-MM-dd")]
+                  ?.adminTimezone || "UTC"}{" "}
+                → {targetZone}
+              </span>
             </div>
             <div className="flex items-start gap-2 text-muted-foreground">
               <Video size={18} className="mt-0.5" />
