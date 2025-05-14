@@ -323,7 +323,7 @@ export default function ScheduleRequestForm() {
                   : ""}
               </span>
             </div>
-            // 4. Update timezone display to show conversion
+
             <div className="flex items-start gap-2 text-muted-foreground">
               <Earth size={18} className="mt-0.5" />
               <span>
