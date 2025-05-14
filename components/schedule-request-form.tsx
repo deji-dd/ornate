@@ -79,7 +79,7 @@ export default function ScheduleRequestForm() {
           } | null,
         );
       })
-      .catch((_) => {
+      .catch(() => {
         router.replace("/");
       });
   }, [sid, router]);
@@ -113,7 +113,7 @@ export default function ScheduleRequestForm() {
 
     setTimeSlots(dispSlots);
     setLookup(displayLookup);
-  }, [selectedDate, availability, timezone]);
+  }, [selectedDate, availability, timezone, targetZone]);
 
   const handleSubmit = async () => {
     if (!sid || !selectedDate || !selectedTime) return;
@@ -332,9 +332,9 @@ export default function ScheduleRequestForm() {
           <Image src="/error-x.svg" width={60} height={60} alt="Error X" />
           <h1 className="text-2xl font-bold">Something Went Wrong</h1>
           <p className="text-center text-gray-600 text-sm">
-            We couldn't complete your booking at this time. Please try again or
-            contact us at info@ornatementalhealthservices.com or 651-3577824 for
-            assistance.
+            We {"couldn't"} complete your booking at this time. Please try again
+            or contact us at info@ornatementalhealthservices.com or 651-3577824
+            for assistance.
           </p>
         </DialogContent>
       </Dialog>
