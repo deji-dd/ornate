@@ -1,6 +1,11 @@
 import ScheduleRequestForm from "@/components/schedule-request-form";
 
-export default function AppointmentScheduler() {
+export default function AppointmentScheduler({
+  searchParams,
+}: {
+  searchParams: { sid?: string };
+}) {
+  const sid = searchParams.sid;
   return (
     <div className="w-full">
       <div className="flex flex-col gap-4 text-center p-16 pb-0">
@@ -13,7 +18,7 @@ export default function AppointmentScheduler() {
           secure Zoom link will be sent to your email after confirmation.
         </p>
       </div>
-      <ScheduleRequestForm />
+      <ScheduleRequestForm sid={sid} />
     </div>
   );
 }
