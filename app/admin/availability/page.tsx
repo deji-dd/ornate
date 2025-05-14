@@ -56,11 +56,12 @@ export default function AvailabilityEditor() {
     })
       .then((r) => r.json())
       .then((data: unknown) => {
-        // Add runtime type validation
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const isValidResponse = (obj: any): obj is { slots: string[] } => {
           return (
             obj &&
             Array.isArray(obj.slots) &&
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             obj.slots.every((item: any) => typeof item === "string")
           );
         };

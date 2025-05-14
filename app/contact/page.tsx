@@ -32,7 +32,7 @@ export default function ContactPage() {
       });
       if (!res.ok) throw new Error("Network error");
       setShowSuccess(true);
-    } catch (err: any) {
+    } catch {
       setShowError(true);
     } finally {
       setLoading(false);
@@ -47,7 +47,7 @@ export default function ContactPage() {
             Contact us
           </h1>
           <p className="text-sm sm:text-base lg:text-lg font-inter">
-            You can contact us by filling the form below, and we'll respond
+            You can contact us by filling the form below, and {"we'll"} respond
             promptly.
           </p>
         </div>

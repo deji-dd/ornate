@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 export default function ServiceRequestForm({ page }: { page?: string }) {
   const router = useRouter();
@@ -125,7 +126,7 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
                 required
               />
             </div>
-            <div className="flex flex-col gap-1.5 md:col-span-2">
+            <div className="flex flex-col gap-1.5">
               <Label htmlFor="service">Select service(s) interested in</Label>
               <div className="grid grid-cols-1 gap-4">
                 {[
@@ -134,24 +135,32 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
                   "Diagnostic Assessment",
                   "Mental Health Professional Services",
                   "Consulting",
-                ].map((service, idx) => (
-                  <label
-                    key={idx}
-                    htmlFor={`r${idx}`}
-                    className="flex items-center border border-[#E2E8F0] p-3 rounded-lg cursor-pointer"
-                  >
-                    <Checkbox
-                      id={`r${idx}`}
-                      value={service}
-                      checked={services.includes(service)}
-                      onCheckedChange={() => toggleService(service)}
-                    />
-                    <span className="ml-2">{service}</span>
-                  </label>
-                ))}
+                ].map((service, idx) => {
+                  const isChecked = services.includes(service);
+                  return (
+                    <label
+                      key={idx}
+                      htmlFor={`r${idx}`}
+                      className={cn(
+                        "flex items-center p-3 rounded-lg cursor-pointer transition-colors",
+                        isChecked
+                          ? "border-[#E139D6] border bg-[#FCECFC]"
+                          : "border border-[#E2E8F0] bg-transparent",
+                      )}
+                    >
+                      <Checkbox
+                        id={`r${idx}`}
+                        value={service}
+                        checked={isChecked}
+                        onCheckedChange={() => toggleService(service)}
+                      />
+                      <span className="ml-2">{service}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
-            <div className="flex flex-col gap-1.5 md:col-span-2">
+            <div className="flex flex-col gap-1.5">
               <Label htmlFor="additionalDetails">
                 Additional Details (optional)
               </Label>
@@ -160,7 +169,7 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
                 value={additionalDetails}
                 onChange={(e) => setAdditionalDetails(e.target.value)}
                 placeholder="Tell us a little more about what you need or any concerns"
-                className="min-h-[100px]"
+                className="min-h-[200px]"
               />
             </div>
           </div>

@@ -56,8 +56,10 @@ export default function WhatWeDo() {
           # Services
         </Button>
         <div className="flex flex-col gap-5">
-          <h1 className="font-sans text-6xl font-medium">What we do</h1>
-          <p className="font-inter font-normal text-xl">
+          <h1 className="font-sans text-5xl sm:text-6xl font-medium">
+            What we do
+          </h1>
+          <p className="font-inter font-normal text-lg sm:text-xl">
             At Ornate, we bridge the gap between families, individuals, and the
             services they need most. We specialize in:
           </p>

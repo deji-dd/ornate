@@ -16,7 +16,7 @@ export default function SectionTitle({
         </p>
       </div>
 
-      <h2 className="text-5xl font-bold capitalize">{title}</h2>
+      <h2 className="sm:text-5xl text-4xl font-bold capitalize">{title}</h2>
     </div>
   );
 }

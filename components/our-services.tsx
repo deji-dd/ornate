@@ -40,12 +40,12 @@ export default function OurServices() {
   return (
     <section className="px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-0 flex flex-col gap-12 sm:gap-16">
       {/* Header: stacks on xs, row on sm+ */}
-      <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-6 sm:gap-9">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-6 sm:gap-9">
         <SectionTitle
           section="our services"
           title="Some Of Our Holistic Care Solutions"
         />
-        <Link href="/service-request" className="hidden sm:block">
+        <Link href="/service-request">
           <Button variant="secondary">Book an Appointment</Button>
         </Link>
       </div>

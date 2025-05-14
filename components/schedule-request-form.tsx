@@ -11,18 +11,10 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import {
-  Clock,
-  Loader2,
-  Video,
-  Globe,
-  User,
-  CalendarCheck2,
-  Earth,
-} from "lucide-react";
+import { Clock, Loader2, Video, Globe, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, formatInTimeZone, fromZonedTime } from "date-fns-tz";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import Image from "next/image";
 
 export default function ScheduleRequestForm() {
@@ -57,7 +49,9 @@ export default function ScheduleRequestForm() {
   const [lookup, setLookup] = useState<Record<string, string>>({});
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [scheduledDate, setScheduledDate] = useState<Date | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [scheduledAdminSlot, setScheduledAdminSlot] = useState<string>("");
 
   useEffect(() => {
