@@ -7,9 +7,22 @@ import { Input } from "@/components/ui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 
+function toLocalISOString(date: Date, timeZone: string) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const parts = formatter.formatToParts(date);
+  const year = parts.find((p) => p.type === "year")?.value;
+  const month = parts.find((p) => p.type === "month")?.value;
+  const day = parts.find((p) => p.type === "day")?.value;
+  return `${year}-${month}-${day}`;
+}
+
 export default function AvailabilityEditor() {
   const [selectedDate, setSelectedDate] = useState(new Date());
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [fetchedSlots, setFetchedSlots] = useState<string[]>([]);
   const [slots, setSlots] = useState<string[]>([]);
   const [newSlot, setNewSlot] = useState("");
@@ -31,7 +44,7 @@ export default function AvailabilityEditor() {
       return;
     }
 
-    const iso = selectedDate.toISOString().split("T")[0];
+    const iso = toLocalISOString(selectedDate, adminTimezone);
 
     fetch("/api/availability", {
       method: "POST",
@@ -45,7 +58,7 @@ export default function AvailabilityEditor() {
       .then((data: unknown) => {
         const existing = Array.isArray(data) ? (data as string[]) : [];
         setFetchedSlots(existing);
-        setSlots(existing); // <-- Reset edited slots to fetched
+        setSlots(existing);
       });
   }, [selectedDate, token, router, adminTimezone]);
 
@@ -58,7 +71,7 @@ export default function AvailabilityEditor() {
 
   const save = async () => {
     setSaving(true);
-    const iso = selectedDate.toISOString().split("T")[0];
+    const iso = toLocalISOString(selectedDate, adminTimezone);
 
     await fetch("/api/availability", {
       method: "POST",
@@ -73,81 +86,91 @@ export default function AvailabilityEditor() {
       }),
     });
 
-    setFetchedSlots(slots); // Update reference state
-    setSlots(slots); // Reset edited state
+    setFetchedSlots(slots);
     setSaving(false);
   };
 
+  const existingSlots = slots.filter((time) => fetchedSlots.includes(time));
+  const newSlots = slots.filter((time) => !fetchedSlots.includes(time));
+
   return (
-    <div className="p-8 max-w-md mx-auto">
-      <h1 className="text-2xl mb-4">Set Availability</h1>
+    <div className="p-8 max-w-4xl mx-auto">
+      <h1 className="text-2xl mb-8">Set Availability</h1>
 
-      <Calendar
-        mode="single"
-        selected={selectedDate}
-        onSelect={(day) => {
-          if (day) setSelectedDate(day); // triggers useEffect which resets slots
-        }}
-        disabled={(date) => {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          return date < today;
-        }}
-      />
+      <div className="flex flex-row gap-8">
+        {/* Calendar Section */}
+        <div className="flex flex-col gap-4">
+          <Calendar
+            mode="single"
+            selected={selectedDate}
+            onSelect={(day) => day && setSelectedDate(day)}
+            disabled={(date) => {
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              return date < today;
+            }}
+          />
 
-      <div className="mt-4 flex items-center justify-between">
-        <Input
-          type="time"
-          value={newSlot}
-          onChange={(e) => setNewSlot(e.currentTarget.value)}
-          className="w-fit"
-        />
-        <Button onClick={addSlot} disabled={!newSlot}>
-          Add
-        </Button>
-      </div>
-
-      <div className="mt-6 space-y-4">
-        <div>
-          <h2 className="text-lg font-medium mb-2">Existing Slots</h2>
-          <div className="flex flex-wrap gap-2">
-            {fetchedSlots.map((time) => (
-              <button
-                key={`fetched-${time}`}
-                onClick={() => setSlots((s) => s.filter((x) => x !== time))}
-                className="py-1 px-3 border border-gray-300 rounded-md bg-gray-50 text-gray-700 hover:border-red-400 hover:text-red-600"
-              >
-                {time} <X className="inline h-4 w-4 ml-1" />
-              </button>
-            ))}
+          <div className="flex items-center gap-2">
+            <Input
+              type="time"
+              value={newSlot}
+              onChange={(e) => setNewSlot(e.target.value)}
+              className="flex-1"
+            />
+            <Button onClick={addSlot} disabled={!newSlot}>
+              Add
+            </Button>
           </div>
         </div>
 
-        <div>
-          <h2 className="text-lg font-medium mb-2">New Slots</h2>
-          <div className="flex flex-wrap gap-2">
-            {slots
-              .filter((time) => !fetchedSlots.includes(time))
-              .map((time) => (
+        {/* Slots Section */}
+        <div className="flex-1 space-y-6">
+          <div>
+            <h2 className="text-lg font-medium mb-3">Existing Slots</h2>
+            <div className="flex flex-wrap gap-2">
+              {existingSlots.map((time) => (
                 <button
-                  key={`new-${time}`}
-                  onClick={() => setSlots((s) => s.filter((x) => x !== time))}
-                  className="py-1 px-3 border border-pink-500 bg-pink-100 text-pink-700 rounded-md hover:border-red-400 hover:text-red-600"
+                  key={`existing-${time}`}
+                  onClick={() => setSlots((s) => s.filter((t) => t !== time))}
+                  className="py-1.5 px-3 border border-gray-300 rounded-md bg-gray-50 text-gray-700 hover:border-red-400 hover:text-red-600 transition-colors"
                 >
                   {time} <X className="inline h-4 w-4 ml-1" />
                 </button>
               ))}
+              {existingSlots.length === 0 && (
+                <p className="text-gray-500 text-sm">No existing slots</p>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-medium mb-3">New Slots</h2>
+            <div className="flex flex-wrap gap-2">
+              {newSlots.map((time) => (
+                <button
+                  key={`new-${time}`}
+                  onClick={() => setSlots((s) => s.filter((t) => t !== time))}
+                  className="py-1.5 px-3 border border-blue-500 bg-blue-50 text-blue-700 rounded-md hover:border-red-400 hover:text-red-600 transition-colors"
+                >
+                  {time} <X className="inline h-4 w-4 ml-1" />
+                </button>
+              ))}
+              {newSlots.length === 0 && (
+                <p className="text-gray-500 text-sm">No new slots added</p>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="w-full flex">
+      <div className="mt-8 flex justify-center">
         <Button
-          className="mt-4 self-center mx-auto"
           onClick={save}
           disabled={saving || slots.length === 0}
+          className="px-8 py-4 text-lg"
         >
-          {saving ? "Saving…" : "Save Availability"}
+          {saving ? "Saving..." : "Save Availability"}
         </Button>
       </div>
     </div>

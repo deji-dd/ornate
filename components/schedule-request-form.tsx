@@ -91,9 +91,17 @@ export default function ScheduleRequestForm() {
       body: JSON.stringify({ days: 14 }),
     })
       .then((res) => res.json())
-      .then((data: unknown) =>
-        setAvailability(data as Record<string, string[]>),
-      )
+      .then((data: unknown) => {
+        const availabilityData = data as Record<string, { slots: string[] }>;
+        const transformed = Object.entries(availabilityData).reduce(
+          (acc, [date, { slots }]) => {
+            acc[date] = slots;
+            return acc;
+          },
+          {} as Record<string, string[]>,
+        );
+        setAvailability(transformed);
+      })
       .catch(console.error);
   }, []);
 
@@ -192,7 +200,7 @@ export default function ScheduleRequestForm() {
               fromDate={new Date()}
               disabled={(date) => {
                 const key = format(date, "yyyy-MM-dd");
-                return !(availability[key]?.length > 0);
+                return !availability[key]?.length;
               }}
             />
 
