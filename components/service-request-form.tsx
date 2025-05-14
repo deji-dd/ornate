@@ -115,6 +115,7 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
                 value={tel}
                 onChange={(e) => setTel(e.target.value)}
                 placeholder="Enter your phone number..."
+                required
               />
             </div>
             <div className="flex flex-col gap-1.5">
@@ -125,6 +126,7 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
                 value={requestFor}
                 onChange={(e) => setRequestFor(e.target.value)}
                 placeholder='e.g. "my son", "my client", "myself"'
+                required
               />
             </div>
             <div className="flex flex-col gap-1.5 md:col-span-2">
@@ -172,7 +174,7 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
               type="submit"
               variant="default"
               className="w-fit"
-              disabled={loading}
+              disabled={loading || services.length === 0}
             >
               {loading && <Loader2 className="animate-spin h-5 w-5" />}
               Get Started
