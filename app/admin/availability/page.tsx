@@ -9,6 +9,7 @@ import { X } from "lucide-react";
 
 export default function AvailabilityEditor() {
   const [selectedDate, setSelectedDate] = useState(new Date());
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [fetchedSlots, setFetchedSlots] = useState<string[]>([]);
   const [slots, setSlots] = useState<string[]>([]);
   const [newSlot, setNewSlot] = useState("");

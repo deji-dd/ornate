@@ -287,7 +287,15 @@ export default function ScheduleRequestForm() {
         </div>
       </div>
       {/* Success Dialog */}
-      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+      <Dialog
+        open={showSuccess}
+        onOpenChange={(isOpen) => {
+          setShowSuccess(isOpen);
+          if (!isOpen) {
+            router.replace("/");
+          }
+        }}
+      >
         <DialogTitle />
         <DialogContent className="items-center flex flex-col">
           <Image src="/check.svg" width={60} height={60} alt="Check" />

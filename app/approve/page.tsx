@@ -60,7 +60,6 @@ export default function ApprovalPage() {
       });
       if (!res.ok) throw new Error("Network error");
       setShowSuccess(true);
-      router.replace("/");
     } catch (err) {
       console.error(err);
       setShowError(true);
@@ -117,7 +116,15 @@ export default function ApprovalPage() {
           Reject
         </Button>
       </div>
-      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+      <Dialog
+        open={showSuccess}
+        onOpenChange={(isOpen) => {
+          setShowSuccess(isOpen);
+          if (!isOpen) {
+            router.replace("/");
+          }
+        }}
+      >
         <DialogTitle />
         <DialogContent className="items-center flex flex-col">
           <Image src="/check.svg" width={60} height={60} alt="Check" />
