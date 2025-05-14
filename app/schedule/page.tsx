@@ -1,3 +1,5 @@
+"use client";
+
 import ScheduleRequestForm from "@/components/schedule-request-form";
 import { useSearchParams } from "next/navigation";
 
