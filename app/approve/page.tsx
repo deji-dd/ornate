@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -64,34 +64,36 @@ export default function ApprovalPage() {
   }
 
   return (
-    <Card className="p-8 max-w-lg mx-auto shadow-xl my-8 rounded-xl">
-      <h1 className="text-2xl font-bold mb-4">Review Submission</h1>
-      <p>
-        <strong>Name:</strong> {submission.fullName}
-      </p>
-      <p>
-        <strong>Email:</strong> {submission.email}
-      </p>
-      <p>
-        <strong>Services:</strong> {submission.services.join(", ")}
-      </p>
-      <div className="mt-6 flex gap-4">
-        <Button
-          disabled={loading}
-          onClick={() => handleAction("approve")}
-          className="px-4 py-2"
-        >
-          {loading ? "Approving…" : "Approve"}
-        </Button>
-        <Button
-          variant={"outline"}
-          disabled={loading}
-          onClick={() => handleAction("reject")}
-          className="px-4 py-2"
-        >
-          {loading ? "Rejecting…" : "Reject"}
-        </Button>
-      </div>
-    </Card>
+    <Suspense>
+      <Card className="p-8 max-w-lg mx-auto shadow-xl my-8 rounded-xl">
+        <h1 className="text-2xl font-bold mb-4">Review Submission</h1>
+        <p>
+          <strong>Name:</strong> {submission.fullName}
+        </p>
+        <p>
+          <strong>Email:</strong> {submission.email}
+        </p>
+        <p>
+          <strong>Services:</strong> {submission.services.join(", ")}
+        </p>
+        <div className="mt-6 flex gap-4">
+          <Button
+            disabled={loading}
+            onClick={() => handleAction("approve")}
+            className="px-4 py-2"
+          >
+            {loading ? "Approving…" : "Approve"}
+          </Button>
+          <Button
+            variant={"outline"}
+            disabled={loading}
+            onClick={() => handleAction("reject")}
+            className="px-4 py-2"
+          >
+            {loading ? "Rejecting…" : "Reject"}
+          </Button>
+        </div>
+      </Card>
+    </Suspense>
   );
 }

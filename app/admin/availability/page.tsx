@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, Suspense } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,55 +63,57 @@ export default function AvailabilityEditor() {
   };
 
   return (
-    <div className="p-8 max-w-md mx-auto">
-      <h1 className="text-2xl mb-4">Set Availability</h1>
+    <Suspense>
+      <div className="p-8 max-w-md mx-auto">
+        <h1 className="text-2xl mb-4">Set Availability</h1>
 
-      <Calendar
-        mode="single"
-        selected={selectedDate}
-        onSelect={(day) => day && setSelectedDate(day)}
-        disabled={(date) => {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          return date < today;
-        }}
-      />
-
-      <div className="mt-4 flex items-center justify-between">
-        <Input
-          type="time"
-          value={newSlot}
-          onChange={(e) => setNewSlot(e.currentTarget.value)}
-          className="w-fit"
+        <Calendar
+          mode="single"
+          selected={selectedDate}
+          onSelect={(day) => day && setSelectedDate(day)}
+          disabled={(date) => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            return date < today;
+          }}
         />
-        <Button onClick={addSlot} disabled={!newSlot}>
-          Add
-        </Button>
-      </div>
 
-      <ul className="mt-2 space-y-1">
-        {slots.map((t) => (
-          <li key={t} className="flex justify-between items-center">
-            <span>{t}</span>
-            <Button
-              size="icon"
-              onClick={() => setSlots((s) => s.filter((x) => x !== t))}
-            >
-              <X />
-            </Button>
-          </li>
-        ))}
-      </ul>
+        <div className="mt-4 flex items-center justify-between">
+          <Input
+            type="time"
+            value={newSlot}
+            onChange={(e) => setNewSlot(e.currentTarget.value)}
+            className="w-fit"
+          />
+          <Button onClick={addSlot} disabled={!newSlot}>
+            Add
+          </Button>
+        </div>
 
-      <div className="w-full flex">
-        <Button
-          className="mt-4 self-center mx-auto"
-          onClick={save}
-          disabled={saving || slots.length === 0} // disabled if no slots or saving
-        >
-          {saving ? "Saving…" : "Save Availability"}
-        </Button>
+        <ul className="mt-2 space-y-1">
+          {slots.map((t) => (
+            <li key={t} className="flex justify-between items-center">
+              <span>{t}</span>
+              <Button
+                size="icon"
+                onClick={() => setSlots((s) => s.filter((x) => x !== t))}
+              >
+                <X />
+              </Button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="w-full flex">
+          <Button
+            className="mt-4 self-center mx-auto"
+            onClick={save}
+            disabled={saving || slots.length === 0} // disabled if no slots or saving
+          >
+            {saving ? "Saving…" : "Save Availability"}
+          </Button>
+        </div>
       </div>
-    </div>
+    </Suspense>
   );
 }

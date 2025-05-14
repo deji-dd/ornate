@@ -1,11 +1,7 @@
-"use client";
-
 import ScheduleRequestForm from "@/components/schedule-request-form";
-import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 export default function AppointmentScheduler() {
-  const params = useSearchParams();
-  const sid = params.get("sid")!;
   return (
     <div className="w-full">
       <div className="flex flex-col gap-4 text-center p-16 pb-0">
@@ -18,7 +14,9 @@ export default function AppointmentScheduler() {
           secure Zoom link will be sent to your email after confirmation.
         </p>
       </div>
-      <ScheduleRequestForm sid={sid} />
+      <Suspense>
+        <ScheduleRequestForm />
+      </Suspense>
     </div>
   );
 }

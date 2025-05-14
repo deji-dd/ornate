@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,8 +25,10 @@ import { formatInTimeZone } from "date-fns-tz";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 
-export default function ScheduleRequestForm({ sid }: { sid?: string }) {
+export default function ScheduleRequestForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const sid = params.get("sid");
   const [submission, setSubmission] = useState<{
     fullName: string;
     email: string;
