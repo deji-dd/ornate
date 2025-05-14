@@ -107,19 +107,39 @@ export default function AvailabilityEditor() {
         </Button>
       </div>
 
-      <ul className="mt-2 space-y-1">
-        {slots.map((t) => (
-          <li key={t} className="flex justify-between items-center">
-            <span>{t}</span>
-            <Button
-              size="icon"
-              onClick={() => setSlots((s) => s.filter((x) => x !== t))}
-            >
-              <X />
-            </Button>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-6 space-y-4">
+        <div>
+          <h2 className="text-lg font-medium mb-2">Existing Slots</h2>
+          <div className="flex flex-wrap gap-2">
+            {fetchedSlots.map((time) => (
+              <button
+                key={`fetched-${time}`}
+                onClick={() => setSlots((s) => s.filter((x) => x !== time))}
+                className="py-1 px-3 border border-gray-300 rounded-md bg-gray-50 text-gray-700 hover:border-red-400 hover:text-red-600"
+              >
+                {time} <X className="inline h-4 w-4 ml-1" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-lg font-medium mb-2">New Slots</h2>
+          <div className="flex flex-wrap gap-2">
+            {slots
+              .filter((time) => !fetchedSlots.includes(time))
+              .map((time) => (
+                <button
+                  key={`new-${time}`}
+                  onClick={() => setSlots((s) => s.filter((x) => x !== time))}
+                  className="py-1 px-3 border border-pink-500 bg-pink-100 text-pink-700 rounded-md hover:border-red-400 hover:text-red-600"
+                >
+                  {time} <X className="inline h-4 w-4 ml-1" />
+                </button>
+              ))}
+          </div>
+        </div>
+      </div>
 
       <div className="w-full flex">
         <Button
