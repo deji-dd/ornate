@@ -1,11 +1,9 @@
 import ScheduleRequestForm from "@/components/schedule-request-form";
+import { useSearchParams } from "next/navigation";
 
-export default function AppointmentScheduler({
-  searchParams,
-}: {
-  searchParams: { sid?: string };
-}) {
-  const sid = searchParams.sid;
+export default function AppointmentScheduler() {
+  const params = useSearchParams();
+  const sid = params.get("sid")!;
   return (
     <div className="w-full">
       <div className="flex flex-col gap-4 text-center p-16 pb-0">
