@@ -119,12 +119,12 @@ export default function AvailabilityEditor() {
   const newSlots = slots.filter((time) => !fetchedSlots.includes(time));
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-2xl mb-8">Set Availability</h1>
+    <div className="p-4 md:p-8 max-w-4xl mx-auto">
+      <h1 className="text-xl sm:text-2xl mb-6 sm:mb-8">Set Availability</h1>
 
-      <div className="flex flex-row gap-8">
+      <div className="flex flex-col md:flex-row gap-4 md:gap-8">
         {/* Calendar Section */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 w-full md:max-w-[350px]">
           <Calendar
             mode="single"
             selected={selectedDate}
@@ -134,33 +134,41 @@ export default function AvailabilityEditor() {
               today.setHours(0, 0, 0, 0);
               return date < today;
             }}
+            className="rounded-md border"
           />
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Input
               type="time"
               value={newSlot}
               onChange={(e) => setNewSlot(e.target.value)}
-              className="flex-1"
+              className="w-full sm:flex-1"
             />
-            <Button onClick={addSlot} disabled={!newSlot}>
+            <Button
+              onClick={addSlot}
+              disabled={!newSlot}
+              className="w-full sm:w-auto"
+            >
               Add
             </Button>
           </div>
         </div>
 
         {/* Slots Section */}
-        <div className="flex-1 space-y-6">
+        <div className="flex-1 space-y-4 sm:space-y-6">
           <div>
-            <h2 className="text-lg font-medium mb-3">Existing Slots</h2>
+            <h2 className="text-base sm:text-lg font-medium mb-2 sm:mb-3">
+              Existing Slots
+            </h2>
             <div className="flex flex-wrap gap-2">
               {existingSlots.map((time) => (
                 <button
                   key={`existing-${time}`}
                   onClick={() => setSlots((s) => s.filter((t) => t !== time))}
-                  className="py-1.5 px-3 border border-gray-300 rounded-md bg-gray-50 text-gray-700 hover:border-red-400 hover:text-red-600 transition-colors"
+                  className="py-2 px-3 sm:py-1.5 sm:px-3 border border-gray-300 rounded-md bg-gray-50 text-gray-700 hover:border-red-400 hover:text-red-600 transition-colors text-sm sm:text-base w-full sm:w-auto flex items-center justify-between sm:justify-normal"
                 >
-                  {time} <X className="inline h-4 w-4 ml-1" />
+                  {time}
+                  <X className="inline h-4 w-4 ml-1" />
                 </button>
               ))}
               {existingSlots.length === 0 && (
@@ -170,15 +178,18 @@ export default function AvailabilityEditor() {
           </div>
 
           <div>
-            <h2 className="text-lg font-medium mb-3">New Slots</h2>
+            <h2 className="text-base sm:text-lg font-medium mb-2 sm:mb-3">
+              New Slots
+            </h2>
             <div className="flex flex-wrap gap-2">
               {newSlots.map((time) => (
                 <button
                   key={`new-${time}`}
                   onClick={() => setSlots((s) => s.filter((t) => t !== time))}
-                  className="py-1.5 px-3 border border-blue-500 bg-blue-50 text-blue-700 rounded-md hover:border-red-400 hover:text-red-600 transition-colors"
+                  className="py-2 px-3 sm:py-1.5 sm:px-3 border border-blue-500 bg-blue-50 text-blue-700 rounded-md hover:border-red-400 hover:text-red-600 transition-colors text-sm sm:text-base w-full sm:w-auto flex items-center justify-between sm:justify-normal"
                 >
-                  {time} <X className="inline h-4 w-4 ml-1" />
+                  {time}
+                  <X className="inline h-4 w-4 ml-1" />
                 </button>
               ))}
               {newSlots.length === 0 && (
@@ -189,11 +200,11 @@ export default function AvailabilityEditor() {
         </div>
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-6 sm:mt-8 flex justify-center">
         <Button
           onClick={save}
           disabled={saving || slots.length === 0}
-          className="px-8 py-4 text-lg"
+          className="px-4 py-2 sm:px-8 sm:py-4 text-base sm:text-lg w-full sm:w-auto"
         >
           {saving ? "Saving..." : "Save Availability"}
         </Button>
