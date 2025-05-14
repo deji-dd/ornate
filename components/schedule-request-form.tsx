@@ -21,7 +21,7 @@ import {
   Earth,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatInTimeZone } from "date-fns-tz";
+import { format, formatInTimeZone } from "date-fns-tz";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 
@@ -103,7 +103,7 @@ export default function ScheduleRequestForm() {
       setLookup({});
       return;
     }
-    const key = selectedDate.toISOString().split("T")[0]; // e.g. "2025-05-12"
+    const key = format(selectedDate, "yyyy-MM-dd"); // e.g. "2025-05-12"
     const rawSlots = availability[key] || [];
 
     const displayLookup: Record<string, string> = {};
@@ -191,7 +191,7 @@ export default function ScheduleRequestForm() {
               onSelect={(day) => setSelectedDate(day || null)}
               fromDate={new Date()}
               disabled={(date) => {
-                const key = date.toISOString().split("T")[0];
+                const key = format(date, "yyyy-MM-dd");
                 return !(availability[key]?.length > 0);
               }}
             />

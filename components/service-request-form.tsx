@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import Image from "next/image";
 
 export default function ServiceRequestForm({ page }: { page?: string }) {
   // form state
@@ -16,7 +18,8 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
   const [services, setServices] = useState<string[]>([]);
   const [additionalDetails, setAdditionalDetails] = useState("");
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const toggleService = (service: string) => {
     setServices((prev) =>
@@ -44,23 +47,14 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
         }),
       });
       if (!res.ok) throw new Error("Network error");
-      setSubmitted(true);
+      setShowSuccess(true);
     } catch (err) {
       console.error(err);
-      alert("Something went wrong. Please try again.");
+      setShowError(true);
     } finally {
       setLoading(false);
     }
   };
-
-  if (submitted) {
-    return (
-      <div className="px-4 sm:px-8 lg:px-16 py-12 text-center">
-        <h2 className="text-2xl font-medium">Thank you!</h2>
-        <p>We’ve received your request and will be in touch soon.</p>
-      </div>
-    );
-  }
 
   return (
     <section className="px-4 sm:px-8 lg:px-16 py-12 sm:py-16">
@@ -182,6 +176,30 @@ export default function ServiceRequestForm({ page }: { page?: string }) {
           </div>
         </form>
       </div>
+      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+        <DialogTitle />
+        <DialogContent className="items-center flex flex-col">
+          <Image src="/check.svg" width={60} height={60} alt="Check" />
+          <h1 className="text-2xl font-bold">Thank you!</h1>
+          <p className="text-center text-gray-600 text-sm">
+            We’ve received your request and will be in touch soon.
+          </p>
+        </DialogContent>
+      </Dialog>
+
+      {/* Error Dialog */}
+      <Dialog open={showError} onOpenChange={setShowError}>
+        <DialogTitle />
+        <DialogContent className="items-center flex flex-col">
+          <Image src="/error-x.svg" width={60} height={60} alt="Error X" />
+          <h1 className="text-2xl font-bold">Something Went Wrong</h1>
+          <p className="text-center text-gray-600 text-sm">
+            We {"couldn't"} complete your request at this time. Please try again
+            or contact us at info@ornatementalhealthservices.com or 651-3577824
+            for assistance.
+          </p>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

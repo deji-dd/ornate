@@ -3,12 +3,18 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import Image from "next/image";
+import { Loader2 } from "lucide-react";
 
 // 1) Define the shape of your submission object:
 interface Submission {
   fullName: string;
   email: string;
+  tel: string;
+  requestFor: string;
   services: string[];
+  additionalDetails?: string;
   status?: string;
 }
 
@@ -21,6 +27,9 @@ export default function ApprovalPage() {
   // 2) Give useState the correct generic type:
   const [submission, setSubmission] = useState<Submission | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [action, setAction] = useState("");
 
   useEffect(() => {
     if (token !== process.env.NEXT_PUBLIC_ADMIN_TOKEN) {
@@ -42,6 +51,7 @@ export default function ApprovalPage() {
   const handleAction = async (action: "approve" | "reject"): Promise<void> => {
     if (!submission) return;
     setLoading(true);
+    setAction(action);
     try {
       const res = await fetch(`/api/submission/${sid}`, {
         method: "POST",
@@ -49,12 +59,13 @@ export default function ApprovalPage() {
         body: JSON.stringify({ action }),
       });
       if (!res.ok) throw new Error("Network error");
-      alert(`Submission ${action}ed.`);
+      setShowSuccess(true);
       router.replace("/");
     } catch (err) {
       console.error(err);
-      alert("Something went wrong.");
+      setShowError(true);
     } finally {
+      setAction("");
       setLoading(false);
     }
   };
@@ -67,21 +78,34 @@ export default function ApprovalPage() {
     <Card className="p-8 max-w-lg mx-auto shadow-xl my-8 rounded-xl">
       <h1 className="text-2xl font-bold mb-4">Review Submission</h1>
       <p>
-        <strong>Name:</strong> {submission.fullName}
+        <strong>Full Name:</strong> {submission.fullName}
       </p>
       <p>
         <strong>Email:</strong> {submission.email}
       </p>
       <p>
+        <strong>Phone:</strong> {submission.tel}
+      </p>
+      <p>
+        <strong>Request For:</strong> {submission.requestFor}
+      </p>
+      <p>
         <strong>Services:</strong> {submission.services.join(", ")}
       </p>
+      {submission.additionalDetails && (
+        <p>
+          <strong>Additional Details:</strong> {submission.additionalDetails}
+        </p>
+      )}
+
       <div className="mt-6 flex gap-4">
         <Button
           disabled={loading}
           onClick={() => handleAction("approve")}
           className="px-4 py-2"
         >
-          {loading ? "Approving…" : "Approve"}
+          {loading && <Loader2 className="animate-spin h-5 w-5" />}
+          Approve
         </Button>
         <Button
           variant={"outline"}
@@ -89,9 +113,26 @@ export default function ApprovalPage() {
           onClick={() => handleAction("reject")}
           className="px-4 py-2"
         >
-          {loading ? "Rejecting…" : "Reject"}
+          {loading && <Loader2 className="animate-spin h-5 w-5" />}
+          Reject
         </Button>
       </div>
+      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+        <DialogTitle />
+        <DialogContent className="items-center flex flex-col">
+          <Image src="/check.svg" width={60} height={60} alt="Check" />
+          <h1 className="text-2xl font-bold">Request has been {action}ed!</h1>
+        </DialogContent>
+      </Dialog>
+
+      {/* Error Dialog */}
+      <Dialog open={showError} onOpenChange={setShowError}>
+        <DialogTitle />
+        <DialogContent className="items-center flex flex-col">
+          <Image src="/error-x.svg" width={60} height={60} alt="Error X" />
+          <h1 className="text-2xl font-bold">Something Went Wrong</h1>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

@@ -103,12 +103,14 @@ export default function Header() {
 
             {/* Mobile Book Appointment Button */}
             <div className="p-6">
-              <Button
-                variant={"default"}
-                className="w-full font-medium text-base capitalize"
-              >
-                Book Appointment
-              </Button>
+              <Link href="/service-request">
+                <Button
+                  variant={"default"}
+                  className="w-full font-medium text-base capitalize"
+                >
+                  Book Appointment
+                </Button>
+              </Link>
             </div>
           </div>
         </SheetContent>

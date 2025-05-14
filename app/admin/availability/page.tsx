@@ -9,6 +9,7 @@ import { X } from "lucide-react";
 
 export default function AvailabilityEditor() {
   const [selectedDate, setSelectedDate] = useState(new Date());
+  const [fetchedSlots, setFetchedSlots] = useState<string[]>([]);
   const [slots, setSlots] = useState<string[]>([]);
   const [newSlot, setNewSlot] = useState("");
   const [saving, setSaving] = useState(false);
@@ -17,32 +18,35 @@ export default function AvailabilityEditor() {
   const params = useSearchParams();
   const token = params.get("token");
 
-  // capture admin’s timezone once
   const adminTimezone = useMemo(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone,
     [],
   );
 
+  // Fetch slots on date change
   useEffect(() => {
     if (token !== process.env.NEXT_PUBLIC_ADMIN_TOKEN) {
       router.replace("/");
       return;
     }
+
     const iso = selectedDate.toISOString().split("T")[0];
+
     fetch("/api/availability", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
       },
-      body: JSON.stringify({ date: iso, slots, adminTimezone }),
+      body: JSON.stringify({ date: iso, adminTimezone }),
     })
       .then((r) => r.json())
       .then((data: unknown) => {
         const existing = Array.isArray(data) ? (data as string[]) : [];
-        setSlots(existing);
+        setFetchedSlots(existing);
+        setSlots(existing); // <-- Reset edited slots to fetched
       });
-  }, [selectedDate, token, router]);
+  }, [selectedDate, token, router, adminTimezone]);
 
   const addSlot = () => {
     if (newSlot && !slots.includes(newSlot)) {
@@ -54,6 +58,7 @@ export default function AvailabilityEditor() {
   const save = async () => {
     setSaving(true);
     const iso = selectedDate.toISOString().split("T")[0];
+
     await fetch("/api/availability", {
       method: "POST",
       headers: {
@@ -63,9 +68,12 @@ export default function AvailabilityEditor() {
       body: JSON.stringify({
         date: iso,
         slots,
-        adminTimezone, // include timezone
+        adminTimezone,
       }),
     });
+
+    setFetchedSlots(slots); // Update reference state
+    setSlots(slots); // Reset edited state
     setSaving(false);
   };
 
@@ -76,7 +84,9 @@ export default function AvailabilityEditor() {
       <Calendar
         mode="single"
         selected={selectedDate}
-        onSelect={(day) => day && setSelectedDate(day)}
+        onSelect={(day) => {
+          if (day) setSelectedDate(day); // triggers useEffect which resets slots
+        }}
         disabled={(date) => {
           const today = new Date();
           today.setHours(0, 0, 0, 0);
@@ -114,7 +124,7 @@ export default function AvailabilityEditor() {
         <Button
           className="mt-4 self-center mx-auto"
           onClick={save}
-          disabled={saving || slots.length === 0} // disabled if no slots or saving
+          disabled={saving || slots.length === 0}
         >
           {saving ? "Saving…" : "Save Availability"}
         </Button>
