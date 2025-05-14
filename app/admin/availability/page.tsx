@@ -29,7 +29,14 @@ export default function AvailabilityEditor() {
       return;
     }
     const iso = selectedDate.toISOString().split("T")[0];
-    fetch(`/api/availability?date=${iso}`)
+    fetch("/api/availability", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
+      },
+      body: JSON.stringify({ date: iso, slots, adminTimezone }),
+    })
       .then((r) => r.json())
       .then((data: unknown) => {
         const existing = Array.isArray(data) ? (data as string[]) : [];

@@ -85,7 +85,11 @@ export default function ScheduleRequestForm() {
   }, [sid, router]);
 
   useEffect(() => {
-    fetch("/api/availability?days=7")
+    fetch("/api/availability", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ days: 14 }),
+    })
       .then((res) => res.json())
       .then((data: unknown) =>
         setAvailability(data as Record<string, string[]>),
