@@ -64,7 +64,6 @@ export default function ApprovalPage() {
       console.error(err);
       setShowError(true);
     } finally {
-      setAction("");
       setLoading(false);
     }
   };

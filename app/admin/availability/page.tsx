@@ -56,13 +56,23 @@ export default function AvailabilityEditor() {
     })
       .then((r) => r.json())
       .then((data: unknown) => {
-        // Handle both response formats:
-        const slots = Array.isArray(data)
-          ? data
-          : (data as { slots?: string[] })?.slots || [];
+        // Add runtime type validation
+        const isValidResponse = (obj: any): obj is { slots: string[] } => {
+          return (
+            obj &&
+            Array.isArray(obj.slots) &&
+            obj.slots.every((item: any) => typeof item === "string")
+          );
+        };
 
-        setFetchedSlots(slots);
-        setSlots(slots);
+        if (isValidResponse(data)) {
+          setFetchedSlots(data.slots);
+          setSlots(data.slots);
+        } else {
+          console.error("Invalid API response format");
+          setFetchedSlots([]);
+          setSlots([]);
+        }
       });
   }, [selectedDate, token, router, adminTimezone]);
 
@@ -77,21 +87,32 @@ export default function AvailabilityEditor() {
     setSaving(true);
     const iso = toLocalISOString(selectedDate, adminTimezone);
 
-    await fetch("/api/availability", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
-      },
-      body: JSON.stringify({
-        date: iso,
-        slots,
-        adminTimezone,
-      }),
-    });
+    try {
+      await fetch("/api/availability", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
+        },
+        body: JSON.stringify({
+          date: iso,
+          slots,
+          adminTimezone,
+        }),
+      });
 
-    setFetchedSlots(slots);
-    setSaving(false);
+      // Refresh data after save
+      const res = await fetch(`/api/availability?date=${iso}`, {
+        headers: {
+          "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
+        },
+      });
+      const newData = (await res.json()) as { slots: string[] };
+      setFetchedSlots(newData.slots);
+      setSlots(newData.slots);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const existingSlots = slots.filter((time) => fetchedSlots.includes(time));
