@@ -11,10 +11,18 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { Clock, Loader2, Video, Globe, User } from "lucide-react";
+import {
+  Clock,
+  Loader2,
+  Video,
+  Globe,
+  User,
+  CalendarCheck2,
+  Earth,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, formatInTimeZone, fromZonedTime } from "date-fns-tz";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 
 export default function ScheduleRequestForm() {
@@ -70,7 +78,7 @@ export default function ScheduleRequestForm() {
             requestFor: string;
             services: string[];
             additionalDetails: string[];
-          } | null,
+          } | null
         );
       })
       .catch(() => {
@@ -244,7 +252,7 @@ export default function ScheduleRequestForm() {
                       "py-2 px-3 border rounded-md text-center text-xs sm:text-sm",
                       selectedTime === time
                         ? "border-pink-500 bg-pink-50 text-pink-600"
-                        : "border-gray-200 hover:border-pink-200 hover:bg-pink-50",
+                        : "border-gray-200 hover:border-pink-200 hover:bg-pink-50"
                     )}
                   >
                     {timezone === "local"
@@ -289,28 +297,72 @@ export default function ScheduleRequestForm() {
           if (!isOpen) router.replace("/");
         }}
       >
+        <DialogTitle />
         <DialogContent className="sm:max-w-[425px] max-w-[95vw] rounded-lg">
           <div className="flex flex-col items-center text-center space-y-4">
             <Image src="/check.svg" width={48} height={48} alt="Check" />
             <h2 className="text-xl sm:text-2xl font-bold">Session Scheduled</h2>
             <p className="text-sm sm:text-base text-gray-600">
-              Your appointment confirmation email is on its way.
+              Your appointment has been successfully scheduled! A confirmation
+              email will be sent to you shortly. We look forward to supporting
+              your journey.
             </p>
 
-            <div className="w-full p-4 border rounded-lg space-y-3 text-left">
-              {/* ... rest of dialog content ... */}
+            <div className="rounded-md max-w-sm w-full border border-solid border-black/10 p-3 flex flex-col gap-3">
+              <h1 className="text-xl font-bold">Booking details</h1>
+              {submission && (
+                <div className="flex items-start gap-2 text-muted-foreground">
+                  <User size={18} className="mt-0.5" />
+                  <span>{submission.fullName}</span>
+                </div>
+              )}
+              <div className="flex items-start gap-2 text-muted-foreground">
+                <CalendarCheck2 size={18} className="mt-0.5" />
+                <span>
+                  {scheduledDate && scheduledAdminSlot
+                    ? formatInTimeZone(
+                        fromZonedTime(
+                          // Create Date object in admin's timezone
+                          `${
+                            scheduledDate.toISOString().split("T")[0]
+                          }T${scheduledAdminSlot}:00`,
+                          availability[format(scheduledDate, "yyyy-MM-dd")]
+                            ?.adminTimezone || "UTC"
+                        ),
+                        targetZone,
+                        "EEEE, MMMM d 'at' h:mm a (zzz)"
+                      )
+                    : ""}
+                </span>
+              </div>
+
+              <div className="flex items-start gap-2 text-muted-foreground">
+                <Earth size={18} className="mt-0.5" />
+                <span>
+                  {availability[format(scheduledDate as Date, "yyyy-MM-dd")]
+                    ?.adminTimezone || "UTC"}{" "}
+                  → {targetZone}
+                </span>
+              </div>
+              <div className="flex items-start gap-2 text-muted-foreground">
+                <Video size={18} className="mt-0.5" />
+                <span>Web conferencing details to follow.</span>
+              </div>
             </div>
           </div>
         </DialogContent>
       </Dialog>
 
       <Dialog open={showError} onOpenChange={setShowError}>
+        <DialogTitle />
         <DialogContent className="sm:max-w-[425px] max-w-[95vw] rounded-lg">
           <div className="flex flex-col items-center text-center space-y-4">
             <Image src="/error-x.svg" width={48} height={48} alt="Error" />
             <h2 className="text-xl sm:text-2xl font-bold">Booking Error</h2>
             <p className="text-sm sm:text-base text-gray-600">
-              Please try again or contact us for assistance.
+              We {"couldn't"} complete your booking at this time. Please try
+              again or contact us at info@ornatementalhealthservices.com or
+              651-3577824 for assistance.
             </p>
           </div>
         </DialogContent>
