@@ -34,7 +34,7 @@ export default function AvailabilityEditor() {
 
   const adminTimezone = useMemo(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone,
-    [],
+    []
   );
 
   // Fetch slots on date change
@@ -103,11 +103,15 @@ export default function AvailabilityEditor() {
       });
 
       // Refresh data after save
-      const res = await fetch(`/api/availability?date=${iso}`, {
+      const res = await fetch("/api/availability", {
+        method: "POST",
         headers: {
+          "Content-Type": "application/json",
           "x-admin-token": process.env.NEXT_PUBLIC_ADMIN_TOKEN!,
         },
+        body: JSON.stringify({ date: iso, adminTimezone }),
       });
+
       const newData = (await res.json()) as { slots: string[] };
       setFetchedSlots(newData.slots);
       setSlots(newData.slots);
