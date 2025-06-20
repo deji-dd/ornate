@@ -17,6 +17,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion-edit";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 import OurServices from "@/components/our-services";
 import Guide from "@/components/guide";
@@ -24,6 +33,7 @@ import ServiceRequestForm from "@/components/service-request-form";
 import Cta from "@/components/cta";
 import WhatWeDo from "@/components/what-we-do";
 import Link from "next/link";
+import { useState } from "react";
 
 const missions = [
   {
@@ -123,6 +133,14 @@ const steps = [
 ];
 
 export default function Home() {
+  const fullText = [
+    `At Ornate, we believe that every child is uniquely brilliant, and every mind deserves compassionate, personalized care. Whether your child is autistic, neurodivergent, or navigating the challenges of a mental health disorder, we are here to walk alongside your family with understanding, expertise, and unwavering support.`,
+    `This work is deeply personal to me. Ornate was founded with a clear mission: to create a safe, inclusive space where children and adolescents can thrive where their voices are heard, their needs are met, and their strengths are celebrated. We know that progress looks different for every individual, and we honor that journey through evidence-based, child-centered, and culturally sensitive care.`,
+    `Our dedicated team of clinicians and therapists are highly trained and genuinely passionate about helping each child reach their fullest potential. We provide early intervention, behavioral therapy and referral, mental health counseling, and family support tailored to your child's developmental and emotional needs.`,
+    `Thank you for trusting us with your child's care. We are honored to be part of their story and committed to helping them grow, flourish, and live meaningful lives.`,
+  ];
+
+  const [open, setOpen] = useState(false);
   return (
     <div className="w-full">
       <section className="bg-[#FCECFC] font-sans flex flex-col items-center px-4 sm:px-8 lg:px-16 py-10 sm:py-14">
@@ -205,27 +223,53 @@ export default function Home() {
             section="about us"
             title="Transforming Lives Through Care"
           />
-          <div className="border border-[#E2E2E2] flex-col flex sm:flex-row gap-7 rounded-2xl sm:w-xl p-5">
-            <div className="w-full relative h-72 rounded-xl">
+          <div className="border border-[#E2E2E2] flex flex-col sm:flex-row gap-5 rounded-2xl sm:w-xl p-5">
+            <div className="min-w-52 relative min-h-72 rounded-xl">
               <Image
-                alt="Placeholder"
-                src="/home-about-placeholder.svg"
+                alt="Founder"
+                src="/founder.jpeg"
                 fill
-                // width={232}
-                // height={285}
-                className="self-center object-cover rounded-xl"
+                className="object-cover rounded-xl"
               />
             </div>
-            <div className=" flex flex-col gap-5 text-left">
+            <div className="flex flex-col gap-5 text-left">
               <h1 className="capitalize font-sans font-medium text-xl text-[#222222]">
                 Welcome Message from Our Founder
               </h1>
+              {/* show only first paragraph */}
               <p className="font-inter font-normal text-sm text-[#909090]">
-                Vulputate bibendum erat morbi interdum diam sit. Eu sit dolor
-                vel sodales sed nibh ut. Ac fringilla fames eget a aliquet.
-                Gravida placerat viverra purus sed ac ultricies sem nulla.
+                {fullText[0]}
               </p>
-              <div className="">
+
+              <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger asChild>
+                  <p
+                    // variant="default"
+                    className="p-0 text-sm text-[#E139D6] cursor-pointer hover:underline"
+                  >
+                    View More
+                  </p>
+                </DialogTrigger>
+                <DialogContent className="max-w-lg">
+                  <DialogHeader>
+                    <DialogTitle>Message from Our Founder</DialogTitle>
+                    <DialogDescription>{fullText[0]}</DialogDescription>
+                  </DialogHeader>
+
+                  {/* multi‐paragraph content in its own container */}
+                  <div className="space-y-4 mt-4 font-inter text-sm text-[#909090]">
+                    {fullText.slice(1).map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+
+                  <DialogFooter>
+                    <Button onClick={() => setOpen(false)}>Close</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+
+              <div>
                 <p className="capitalize">Hedwig Cho</p>
                 <p className="capitalize text-[#E139D6]">CEO, Ornate</p>
               </div>
