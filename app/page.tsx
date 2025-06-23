@@ -217,8 +217,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="sm:flex-row flex flex-col pb-14 pt-12 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
-        <div className="flex flex-col container mt-9 gap-24">
+      <section className="sm:flex-row flex flex-col pb-14 pt-24 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
+        <div className="flex flex-col container gap-24">
           <SectionTitle
             section="about us"
             title="Transforming Lives Through Care"
