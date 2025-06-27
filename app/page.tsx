@@ -218,7 +218,7 @@ export default function Home() {
         </div>
       </section>
       <section className="sm:flex-row flex flex-col pb-14 pt-24 px-4 sm:px-8 lg:px-16 sm:gap-36 gap-24">
-        <div className="flex flex-col container gap-24">
+        <div className="flex flex-col container gap-16">
           <SectionTitle
             section="about us"
             title="Transforming Lives Through Care"
@@ -276,11 +276,11 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-11">
           <div className="bg-[#F8D3F6] capitalize p-4 sm:w-md rounded-xl">
             Our Mission
           </div>
-          <div className="grid grid-cols-1 gap-12">
+          <div className="grid grid-cols-1 gap-16">
             {missions.map(({ title, description }, index) => (
               <div key={index} className="flex flex-col gap-3 sm:gap-0">
                 <div className="flex gap-3">
