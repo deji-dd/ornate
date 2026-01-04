@@ -15,13 +15,17 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`c3`](https:
 ## Getting Started
 
 1. **Install dependencies**:
+
    ```bash
    pnpm install
    ```
+
 2. **Run development server**:
+
    ```bash
    pnpm dev
    ```
+
 3. **Open**: [http://localhost:3000](http://localhost:3000)
 
 ## Cloudflare Integration
