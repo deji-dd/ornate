@@ -176,7 +176,7 @@ export default function Home() {
           {/* Hero image */}
           <div className="w-full lg:w-auto flex justify-center lg:flex-1">
             <Image
-              src="/hero-img.svg"
+              src="/hero-img.webp"
               alt="Hero Image"
               width={539}
               height={596}

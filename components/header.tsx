@@ -20,7 +20,7 @@ export default function Header() {
       {/* Logo Group */}
       <div className="flex gap-3 items-center">
         <Image
-          src="/logo.svg"
+          src="/logo.png"
           alt="Logo"
           width={58.3}
           height={48.81}
@@ -37,9 +37,8 @@ export default function Header() {
           <Link key={path} href={path}>
             <Button
               variant={"nav"}
-              className={`font-medium text-sm lg:text-lg ${
-                pathname === path && "bg-white"
-              }`}
+              className={`font-medium text-sm lg:text-lg ${pathname === path && "bg-white"
+                }`}
             >
               {name}
             </Button>
@@ -73,7 +72,7 @@ export default function Header() {
             {/* Mobile Header */}
             <div className="h-20 flex justify-between items-center px-6 border-b">
               <div className="flex gap-3 items-center">
-                <Image src="/logo.svg" alt="Logo" width={48} height={40} />
+                <Image src="/logo.png" alt="Logo" width={48} height={40} />
                 <h1 className="font-fascinate text-[#E139D6]">OHMS</h1>
               </div>
               <SheetTrigger asChild>
@@ -90,9 +89,8 @@ export default function Header() {
                   <Link href={path}>
                     <Button
                       variant={"nav"}
-                      className={`w-full justify-start font-medium text-lg ${
-                        pathname === path && "bg-white"
-                      }`}
+                      className={`w-full justify-start font-medium text-lg ${pathname === path && "bg-white"
+                        }`}
                     >
                       {name}
                     </Button>

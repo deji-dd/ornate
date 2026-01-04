@@ -21,7 +21,7 @@ export default function Footer() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <Image
-                src="/logo.svg"
+                src="/logo.png"
                 alt="Logo"
                 width={58}
                 height={49}
