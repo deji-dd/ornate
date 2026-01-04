@@ -57,9 +57,7 @@ export default function ScheduleRequestForm() {
   const [lookup, setLookup] = useState<Record<string, string>>({});
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [scheduledDate, setScheduledDate] = useState<Date | null>(null);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [scheduledAdminSlot, setScheduledAdminSlot] = useState<string>("");
 
   useEffect(() => {
@@ -321,17 +319,16 @@ export default function ScheduleRequestForm() {
                 <span>
                   {scheduledDate && scheduledAdminSlot
                     ? formatInTimeZone(
-                        fromZonedTime(
-                          // Create Date object in admin's timezone
-                          `${
-                            scheduledDate.toISOString().split("T")[0]
-                          }T${scheduledAdminSlot}:00`,
-                          availability[format(scheduledDate, "yyyy-MM-dd")]
-                            ?.adminTimezone || "UTC"
-                        ),
-                        targetZone,
-                        "EEEE, MMMM d 'at' h:mm a (zzz)"
-                      )
+                      fromZonedTime(
+                        // Create Date object in admin's timezone
+                        `${scheduledDate.toISOString().split("T")[0]
+                        }T${scheduledAdminSlot}:00`,
+                        availability[format(scheduledDate, "yyyy-MM-dd")]
+                          ?.adminTimezone || "UTC"
+                      ),
+                      targetZone,
+                      "EEEE, MMMM d 'at' h:mm a (zzz)"
+                    )
                     : ""}
                 </span>
               </div>
