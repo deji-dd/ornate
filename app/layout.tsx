@@ -11,7 +11,7 @@ import "./globals.css";
 import Header from "@/components/header";
 import type { Viewport } from "next";
 import Footer from "@/components/footer";
-import Head from "next/head";
+
 
 export const viewport: Viewport = {
   width: "device-width",
