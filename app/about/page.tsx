@@ -21,7 +21,7 @@ export default function About() {
           <div className="flex-1 w-full lg:w-auto">
             <Image
               alt="Illustration"
-              src="/guide-bg.jpg"
+              src="/guide-bg.webp"
               width={485}
               height={274}
               className="w-full h-auto rounded-xl"

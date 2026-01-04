@@ -37,9 +37,8 @@ export default function Header() {
           <Link key={path} href={path}>
             <Button
               variant={"nav"}
-              className={`font-medium text-sm lg:text-lg ${
-                pathname === path && "bg-white"
-              }`}
+              className={`font-medium text-sm lg:text-lg ${pathname === path && "bg-white"
+                }`}
             >
               {name}
             </Button>
@@ -90,9 +89,8 @@ export default function Header() {
                   <Link href={path}>
                     <Button
                       variant={"nav"}
-                      className={`w-full justify-start font-medium text-lg ${
-                        pathname === path && "bg-white"
-                      }`}
+                      className={`w-full justify-start font-medium text-lg ${pathname === path && "bg-white"
+                        }`}
                     >
                       {name}
                     </Button>
