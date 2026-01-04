@@ -20,7 +20,7 @@ export default function Header() {
       {/* Logo Group */}
       <div className="flex gap-3 items-center">
         <Image
-          src="/logo.png"
+          src="/logo.svg"
           alt="Logo"
           width={58.3}
           height={48.81}
@@ -72,7 +72,7 @@ export default function Header() {
             {/* Mobile Header */}
             <div className="h-20 flex justify-between items-center px-6 border-b">
               <div className="flex gap-3 items-center">
-                <Image src="/logo.png" alt="Logo" width={48} height={40} />
+                <Image src="/logo.svg" alt="Logo" width={48} height={40} />
                 <h1 className="font-fascinate text-[#E139D6]">OHMS</h1>
               </div>
               <SheetTrigger asChild>
