@@ -34,7 +34,7 @@ export default function Cta() {
         {/* Image */}
         <div className="w-full flex justify-center lg:justify-end">
           <Image
-            src="/home-bg-6.svg"
+            src="/home-bg-6.webp"
             alt="Illustration"
             width={595}
             height={274}

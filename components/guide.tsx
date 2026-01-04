@@ -29,7 +29,7 @@ export default function Guide() {
       {/* Left hero/video panel */}
       <div
         className="w-full lg:w-3/7 h-64 sm:h-80 md:h-96 lg:h-[620px] bg-center bg-cover bg-[#000] p-4 sm:p-6 lg:p-8 flex flex-col justify-between rounded-xl"
-        style={{ backgroundImage: "url('/guide-bg.jpg')" }}
+        style={{ backgroundImage: "url('/guide-bg.webp')" }}
       >
         <Image
           alt="Play Button"

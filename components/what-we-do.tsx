@@ -11,19 +11,19 @@ const services = [
     title: "Comprehensive Multidisciplinary Evaluations (CMDE)",
     description:
       "These in-depth assessments help determine eligibility for waivered services, offering clarity and direction for your next steps.",
-    bg: "/services-bg-2.jpg",
+    bg: "/services-bg-2.webp",
   },
   {
     title: "Diagnosis Assessment",
     description:
       "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
-    bg: "/services-bg-3.jpg",
+    bg: "/services-bg-3.webp",
   },
   {
     title: "Mental Health Professional Services",
     description:
       "We assist with planning and documentation so you or your loved one can connect with the right support services, without the overwhelm.",
-    bg: "/services-bg-1.jpg",
+    bg: "/services-bg-1.webp",
   },
 ];
 
