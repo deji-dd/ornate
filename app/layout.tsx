@@ -16,6 +16,7 @@ import Head from "next/head";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#ffffff",
 };
 
 const fascinateInline = Fascinate_Inline({
@@ -54,6 +55,17 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "Ornate",
   description: "Ornate is a mental health professional services platform.",
+  icons: {
+    icon: [
+      { url: "/favicon_ico/favicon.ico" },
+      { url: "/favicon_ico/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon_ico/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [
+      { url: "/favicon_ico/apple-touch-icon.png", sizes: "180x180" },
+    ],
+  },
+  manifest: "/favicon_ico/site.webmanifest",
 };
 
 export default function RootLayout({
@@ -66,33 +78,12 @@ export default function RootLayout({
       lang="en"
       className={`${fascinateInline.variable} ${dmSans.variable} ${lato.variable} ${abrilFatface.variable} ${inter.variable} ${manrope.variable} antialiased`}
     >
-      <Head>
-        <link rel="icon" href="/favicon_ico/favicon.ico" />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/favicon_ico/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon_ico/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon_ico/favicon-16x16.png"
-        />
-        <link rel="manifest" href="/favicon_ico/site.webmanifest" />
-        <meta name="theme-color" content="#ffffff" />
-      </Head>
       <body className="w-full max-w-[1440px] flex flex-col justify-center items-center mx-auto">
         <Header />
         {children}
         <Footer />
       </body>
     </html>
+
   );
 }
