@@ -43,6 +43,3 @@ next-env.d.ts
 # wrangler files
 .wrangler
 .dev.vars*
-
-# github content
-/github-content
