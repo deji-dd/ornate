@@ -39,7 +39,19 @@ You can use bindings during development, when previewing locally your applicatio
 
 #### KV Example
 
-`c3` has added for you an example showing how you can use a KV binding.
+1. **Install dependencies**:
+
+   ```bash
+   pnpm install
+   ```
+
+2. **Run development server**:
+
+   ```bash
+   pnpm dev
+   ```
+
+3. **Open**: [http://localhost:3000](http://localhost:3000)
 
 In order to enable the example:
 - Search for javascript/typescript lines containing the following comment:
